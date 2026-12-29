@@ -1,0 +1,9 @@
+# Roadmap
+
+M1 CORE. The plan above.
+M2 CLASSIC GUI, in src/gui/. Our own t-codes: ZVA01, ZVL01N, ZVF01, ZF28, ZFB03 and a table viewer, built on ZIF_OSD_TRANSACTION (see the runtime's docs/webgui.md). They call the same classes as Fiori, with no logic of their own. Done when the M1 test can be run using only t-codes.
+M3 PURCHASING AND CORRECTIONS. PO, goods receipt, supplier invoice, payment, GR/IR clearing, reversals. Done when, after the M1 test, buying 3 units at 1,000 and paying gives stock 11, Inventory 11,000, GR/IR 0, Payables 0, Bank 240, and a reversed document nets to zero.
+M4 BTP SIDE, in btp/. A CAP customer portal, an Apache Camel flow that turns XML orders into sales orders with XSLT and Groovy mappings like CPI, an MQTT broker for events, and a TypeScript API layer with keys and rate limits. Label every stand-in with the real SAP service it represents and how it differs. Done when an XML order becomes a sales order, billing sends an event the portal receives, and no message is lost or duplicated if the ERP goes down halfway.
+M5 AI, in ai/. A read-only assistant that answers questions about orders and the ledger. Every number must come from an OData call. Done when 10 fixed questions with known answers all pass.
+M6 LEARNING. Guided tours and 10 LeetCode-style ABAP challenges in the same React app: broken or missing code, judged by unit tests, with hints and separate solutions. Publish the runtime's browser-only build (npm run web:preview) with our pack inside, so anyone can try it from a link. First check that the licences of everything bundled allow this. Done when a beginner can finish the first tour from that link.
+Each milestone keeps its own file: docs/progress/M1.md, M2.md and so on.
