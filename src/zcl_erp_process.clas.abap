@@ -12,6 +12,7 @@ CLASS zcl_erp_process DEFINITION PUBLIC FINAL CREATE PRIVATE.
       RAISING   zcx_erp.
     CLASS-METHODS plan_delivery
       IMPORTING iv_order           TYPE zvbak-vbeln
+                iv_partial         TYPE abap_bool OPTIONAL
       RETURNING VALUE(rv_delivery) TYPE zlikp-vbeln
       RAISING   zcx_erp.
     CLASS-METHODS ship
@@ -44,7 +45,7 @@ CLASS zcl_erp_process IMPLEMENTATION.
 
   METHOD plan_delivery.
     zcl_erp_step=>begin( ).
-    rv_delivery = zcl_erp_delivery=>create( iv_order ).
+    rv_delivery = zcl_erp_delivery=>create( iv_order = iv_order iv_partial = iv_partial ).
     zcl_erp_step=>finish( iv_type     = zcl_erp_step=>c_type-deliver
                           iv_order    = iv_order
                           iv_document = rv_delivery
