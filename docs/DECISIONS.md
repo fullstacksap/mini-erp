@@ -224,3 +224,10 @@ What was taken from others, as ideas:
 - **Choice:** commit `webapp/`. Whoever clones this needs no second toolchain. CI builds it again and fails if it differs.
 - **Trade-off:** changes to the app show up twice in a pull request.
 - **To a client:** "What was tested is what is delivered, byte for byte."
+
+## 31. Part deliveries are asked for, never assumed
+
+- **Options:** cut a delivery to the stock without a word, refuse it, or let the person choose.
+- **Choice:** refuse by default and say what is missing. `Partial` delivers what is there, and the order stays open for the rest.
+- **Trade-off:** one more parameter, and one more button when stock is short.
+- **To a client:** "The system never quietly sends less than was ordered. Somebody decides, and the rest stays on the list."
