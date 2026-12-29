@@ -148,3 +148,24 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** one, whole. The payment is a journal entry, and it marks the invoice item as settled instead of deleting it.
 - **Trade-off:** no part payments, discounts or overpayments. A different amount is refused rather than guessed at.
 - **To a client:** "Every payment points at the invoice it settled. You can always ask why a customer owes nothing."
+
+## 22. The service translates and decides nothing
+
+- **Options:** put checks and calculations where the request arrives, or keep them in the ERP's classes.
+- **Choice:** `ZCL_ZERP_DPC_EXT` maps names and hands over. What an order waits for is worked out in `ZCL_ERP_VIEW`, so transactions in a later milestone will show the same answer.
+- **Trade-off:** one more layer to read through.
+- **To a client:** "The rules live in one place, and every channel asks there. A phone app cannot do something the back office would refuse."
+
+## 23. Steps are functions, not field changes
+
+- **Options:** let a client set `Status = shipped`, or call `PostGoodsIssue`.
+- **Choice:** functions. Each one is a business step with its own checks, and it is one unit of work.
+- **Trade-off:** less like plain REST, and generic tools need to know the function names.
+- **To a client:** "Nobody can mark an order as paid. They can record a payment, and paid is what follows."
+
+## 24. Filtering happens in memory
+
+- **Options:** turn every filter into SQL, or build the rows and filter them in ABAP.
+- **Choice:** in memory, in `ZCL_ERP_QUERY`. Many columns are calculated and have no field in a table.
+- **Trade-off:** every read builds the whole list. That is fine for hundreds of documents and wrong for hundreds of thousands, where CDS views would do it in the database.
+- **To a client:** "It is fast at the size it is built for. We know which part to change first if you grow, and it is one class."
