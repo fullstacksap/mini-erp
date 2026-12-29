@@ -99,3 +99,17 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** `ZCL_ERP_OPENING` receives the stock and posts inventory against equity through the normal classes. `ZOPBAL` holds the quantities.
 - **Trade-off:** somebody has to call it once. The service does that when the journal is empty.
 - **To a client:** "Migration uses the same rules as daily business. If the opening balance is wrong, the system refuses it on day one and not at year end."
+
+## 15. Prices belong to a date
+
+- **Options:** one price on the material, or a list of prices with start dates.
+- **Choice:** a list. The newest price that has started counts, and the same goes for the tax rate. The order keeps the price it was given.
+- **Trade-off:** no discounts or customer prices yet. They would be further rows in the same style.
+- **To a client:** "You can enter next year's price today and nobody has to work on New Year's Eve. Orders already taken keep the price that was promised."
+
+## 16. An order is not in the ledger
+
+- **Options:** record something in the books when an order is taken, or not.
+- **Choice:** nothing. An order is a promise, and the ledger records what has happened. The journal starts at goods issue.
+- **Trade-off:** beginners expect an entry here, so the screens have to say that its absence is right.
+- **To a client:** "Your sales figure does not grow when a customer says yes. It grows when you have delivered and billed, and the system makes that visible."
