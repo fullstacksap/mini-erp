@@ -7,7 +7,7 @@ function Grid({rows}: {rows: Row[]}) {
   return (
     <div className="grid">
       <h3>{first.table} <span>{first.text}</span> <em>{count} {first.changed ? "changed" : "new"}</em>
-        <small>{first.sapName} on an SAP system</small></h3>
+        <small>On an SAP system: {first.sapName}</small></h3>
       <div className="scroll" tabIndex={0} role="region" aria-label={`Rows of ${first.table}`}>
         <table>
           <thead>

@@ -82,3 +82,34 @@ test("the rows on the screen are the rows in the tables", async () => {
     await grid.getByText(value).first().waitFor();
   }
 });
+
+test("an order larger than the stock is delivered in part, and orders can be switched", {timeout: 60_000}, async () => {
+  await erp.step("StartOver");
+  await page.reload();
+  await page.getByLabel("Sell", {exact: true}).fill("12");
+  await press("Take the order");
+  await title("wants 12 air-cons");
+  await press("Take another order");
+  await page.getByLabel("Material").selectOption("AC-2000");
+  await press("Take the order");
+  await page.getByText("waits for 2 Cassette air-con 2.5 HP, and none is free").waitFor();
+  const [, first] = await erp.read("SalesOrderSet");
+  await press(`${first.SalesOrder}, to deliver`);
+  await press("Try to cheat");
+  await page.getByText("AC-1000: 12 wanted, 10 available. No row was written.").waitFor();
+  await press("Plan the 10 that are there");
+  await title("10 air-cons set aside");
+  await shot("w-part");
+  const [item] = await erp.read(`SalesOrderItemSet?$filter=SalesOrder eq '${first.SalesOrder}'`);
+  assert.equal(item.OpenQuantity, 2);
+});
+
+test("the latest step is in sight on a phone", async () => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.reload();
+  const latest = page.locator(".line [aria-current]");
+  await latest.waitFor();
+  await page.waitForTimeout(300);
+  const {x, width} = await latest.boundingBox();
+  assert.ok(x >= 0 && x + width <= 390, `the step is at ${x}`);
+});

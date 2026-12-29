@@ -74,7 +74,7 @@ export function Level({world, before, scale, names}: Props) {
         </div>
         {column("credit")}
       </div>
-      <p className="feet"><span>Debit<small>what the company has</small></span><span>Credit<small>where it came from</small></span></p>
+      <p className="feet"><span>Debit<small>where the money is, or went</small></span><span>Credit<small>where it came from</small></span></p>
     </section>
   );
 }

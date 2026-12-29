@@ -50,6 +50,9 @@ button:disabled { opacity: .5; cursor: progress; }
 .go:hover:enabled, .sell button:hover:enabled { background: var(--equity); }
 .cheat { flex-basis: 100%; text-align: left; background: none; border: 0; padding: 4px 0; color: var(--no); text-decoration: underline;
   text-underline-offset: 3px; }
+.others { flex-basis: 100%; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 18px; color: var(--ink-soft); }
+.others .quiet { color: var(--ink); }
+.stuck { flex-basis: 100%; }
 .sell { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
 .sell label { display: flex; align-items: center; gap: 10px; }
 .sell input, .sell select { border: 1.5px solid var(--ink); background: var(--sheet); padding: 9px 10px; border-radius: 0; max-width: 100%; }
@@ -109,7 +112,8 @@ button:disabled { opacity: .5; cursor: progress; }
 .waterline output { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font: 600 28px/1 var(--signs); }
 .credit .stack { margin-left: 24px; }
 .feet { display: flex; justify-content: center; gap: 24px; padding-left: 24px; margin-top: 8px; font-weight: 600; text-align: center; }
-.feet span { width: 150px; margin: 0 -17px; }
+.feet span { width: 116px; }
+.feet { gap: 12px; padding-left: 12px; }
 .feet small { display: block; font-weight: 400; font-size: 14px; line-height: 1.2; color: var(--ink-soft); }
 
 /* the rows */

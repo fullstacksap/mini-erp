@@ -4,36 +4,50 @@ import {erp, type Everything} from "./erp";
 
 export interface Action { label: string; run: () => Promise<unknown> }
 
-/** the one next step of an order, and one that the ERP has to refuse */
-export function actionsOf(data: Everything, order: string): {next?: Action; cheat?: Action} {
-  const wanted = data.orders.find((o) => o.SalesOrder === order);
-  if (!wanted) return {};
-  const planned = data.deliveries.find((d) => d.SalesOrder === order && d.NextStep === "SHIP");
-  const shipped = data.deliveries.find((d) => d.SalesOrder === order && d.NextStep === "BILL");
-  const billed = data.deliveries.find((d) => d.SalesOrder === order && d.NextStep === "DONE");
-  const owed = data.invoices.find((i) => i.SalesOrder === order && i.NextStep === "COLLECT");
-  const paid = data.invoices.find((i) => i.SalesOrder === order && i.NextStep === "DONE");
-  switch (wanted.NextStep) {
-    case "DELIVER":
-      return {next: {label: "Plan the delivery", run: () => erp.deliver(order)}};
-    case "SHIP":
-      return planned && {
-        next: {label: "Ship the goods", run: () => erp.ship(planned.Delivery)},
-        cheat: {label: "Ship them last year", run: () => erp.ship(planned.Delivery, "20251231")}
-      } || {};
-    case "BILL":
-      return shipped && {
-        next: {label: "Send the invoice", run: () => erp.bill(shipped.Delivery)},
-        cheat: {label: "Ship them again", run: () => erp.ship(shipped.Delivery)}
-      } || {};
-    case "COLLECT":
-      return owed && {
-        next: {label: "Collect the payment", run: () => erp.collect(owed.Invoice)},
-        cheat: billed && {label: "Bill it twice", run: () => erp.bill(billed.Delivery)}
-      } || {};
-    default:
-      return {cheat: paid && {label: "Collect it again", run: () => erp.collect(paid.Invoice)}};
+export interface Actions {
+  /** the one next step of an order */
+  next?: Action;
+  /** one that the ERP has to refuse */
+  cheat?: Action;
+  /** why there is no next step, although the order is not complete */
+  stuck?: string;
+}
+
+/** goods on their way come first, then what is still to be delivered */
+export function actionsOf(data: Everything, order: string): Actions {
+  const deliveries = data.deliveries.filter((d) => d.SalesOrder === order);
+  const planned = deliveries.find((d) => d.NextStep === "SHIP");
+  if (planned) {
+    return {next: {label: "Ship the goods", run: () => erp.ship(planned.Delivery)},
+      cheat: {label: "Ship them last year", run: () => erp.ship(planned.Delivery, "20251231")}};
   }
+  const shipped = deliveries.find((d) => d.NextStep === "BILL");
+  if (shipped) {
+    return {next: {label: "Send the invoice", run: () => erp.bill(shipped.Delivery)},
+      cheat: {label: "Ship them again", run: () => erp.ship(shipped.Delivery)}};
+  }
+  const invoices = data.invoices.filter((i) => i.SalesOrder === order);
+  const owed = invoices.find((i) => i.NextStep === "COLLECT");
+  if (owed) {
+    const billed = deliveries.find((d) => d.NextStep === "DONE");
+    return {next: {label: "Collect the payment", run: () => erp.collect(owed.Invoice)},
+      cheat: billed && {label: "Bill it twice", run: () => erp.bill(billed.Delivery)}};
+  }
+  const open = data.items.filter((item) => item.SalesOrder === order && item.OpenQuantity > 0);
+  if (open.length > 0) {
+    const free = (item: {Material: string}) => data.materials.find((m) => m.Material === item.Material)?.Available ?? 0;
+    const there = open.reduce((sum, item) => sum + Math.min(item.OpenQuantity, free(item)), 0);
+    const wanted = open.reduce((sum, item) => sum + item.OpenQuantity, 0);
+    const cheat = {label: "Promise what is not there", run: () => erp.deliver(order)};
+    if (there === 0) {
+      return {cheat, stuck: `Order ${order} waits for ${wanted} ${open[0].Description}, and none is free. Buying new ones comes with milestone M3.`};
+    }
+    return there < wanted
+      ? {next: {label: `Plan the ${there} that are there`, run: () => erp.deliver(order, true)}, cheat}
+      : {next: {label: "Plan the delivery", run: () => erp.deliver(order)}};
+  }
+  const paid = invoices[0];
+  return {cheat: paid && {label: "Collect it again", run: () => erp.collect(paid.Invoice)}};
 }
 
 export function Sell({data, busy, run}: {data: Everything; busy: boolean; run: (action: () => Promise<unknown>) => void}) {
