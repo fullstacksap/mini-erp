@@ -159,3 +159,53 @@ CLASS ltcl_delivery IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals( act = zcl_erp_stock=>quantity( 'AC-1000' ) exp = 8 ).
   ENDMETHOD.
 ENDCLASS.
+
+* This one commits, to have something to fall back to.
+CLASS ltcl_all_or_nothing DEFINITION FINAL FOR TESTING DURATION SHORT RISK LEVEL DANGEROUS.
+  PRIVATE SECTION.
+    METHODS teardown.
+    METHODS closed_books_keep_the_stock FOR TESTING RAISING zcx_erp.
+ENDCLASS.
+
+CLASS ltcl_all_or_nothing IMPLEMENTATION.
+  METHOD teardown.
+    ROLLBACK WORK.
+    zcl_erp_opening=>start_over( ).
+    COMMIT WORK.
+  ENDMETHOD.
+
+  METHOD closed_books_keep_the_stock.
+    DATA ls_header   TYPE zcl_erp_order=>ty_header.
+    DATA lt_items    TYPE zcl_erp_order=>ty_items.
+    DATA ls_item     TYPE zcl_erp_order=>ty_item.
+    DATA lv_delivery TYPE zlikp-vbeln.
+    DATA ls_likp     TYPE zlikp.
+    DATA lv_moves    TYPE i.
+    DATA lx_erp      TYPE REF TO zcx_erp.
+
+    zcl_erp_opening=>start_over( ).
+    ls_header-kunnr = 'C1000'.
+    ls_item-matnr = 'AC-1000'.
+    ls_item-kwmeng = 2.
+    APPEND ls_item TO lt_items.
+    lv_delivery = zcl_erp_delivery=>create(
+      zcl_erp_order=>create( is_header = ls_header it_items = lt_items ) ).
+    COMMIT WORK.
+
+* the stock moves first, then the journal finds the period closed
+    TRY.
+        zcl_erp_delivery=>post_goods_issue( iv_vbeln = lv_delivery iv_date = '20251231' ).
+        cl_abap_unit_assert=>fail( 'a goods issue was posted into closed books' ).
+      CATCH zcx_erp INTO lx_erp.
+        cl_abap_unit_assert=>assert_equals( act = lx_erp->mv_code exp = 'PERIOD_CLOSED' ).
+        ROLLBACK WORK.
+    ENDTRY.
+
+    cl_abap_unit_assert=>assert_equals( act = zcl_erp_stock=>quantity( 'AC-1000' ) exp = 10 ).
+    cl_abap_unit_assert=>assert_equals( act = zcl_erp_stock=>value( 'AC-1000' ) exp = '10000.00' ).
+    ls_likp = zcl_erp_delivery=>header( lv_delivery ).
+    cl_abap_unit_assert=>assert_equals( act = ls_likp-wbstk exp = 'A' ).
+    SELECT COUNT( * ) FROM zmseg INTO lv_moves WHERE mandt = sy-mandt.
+    cl_abap_unit_assert=>assert_equals( act = lv_moves exp = 1 ).
+  ENDMETHOD.
+ENDCLASS.
