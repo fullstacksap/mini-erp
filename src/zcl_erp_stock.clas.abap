@@ -4,12 +4,26 @@
 "! The unit cost is value divided by quantity, a moving average, so it is
 "! never stored and can never disagree with the two.
 "!
-"! This class moves units and value. It does not post to the ledger: the
-"! business step that calls it does both in one unit of work.
+"! Every change leaves a row in ZMSEG that says why. The ledger is not
+"! touched here: the business step that calls this class posts to both in
+"! one unit of work.
 CLASS zcl_erp_stock DEFINITION PUBLIC FINAL CREATE PRIVATE.
   PUBLIC SECTION.
     CONSTANTS c_main_store TYPE zmard-lgort VALUE '0001'.
-    CONSTANTS c_currency TYPE zmbew-waers VALUE 'MYR'.
+    CONSTANTS: BEGIN OF c_movement,
+                 goods_issue TYPE zmseg-bwart VALUE '601',
+                 opening     TYPE zmseg-bwart VALUE '561',
+               END OF c_movement.
+
+    "! The movement a change belongs to: its document, type, date and the
+    "! business document that asked for it.
+    TYPES: BEGIN OF ty_movement,
+             mblnr TYPE zmseg-mblnr,
+             zeile TYPE zmseg-zeile,
+             bwart TYPE zmseg-bwart,
+             budat TYPE zmseg-budat,
+             vgbel TYPE zmseg-vgbel,
+           END OF ty_movement.
 
     CLASS-METHODS quantity
       IMPORTING iv_matnr           TYPE zmard-matnr
@@ -20,14 +34,16 @@ CLASS zcl_erp_stock DEFINITION PUBLIC FINAL CREATE PRIVATE.
 
     "! Units come in, worth iv_value in total.
     CLASS-METHODS receive
-      IMPORTING iv_matnr    TYPE zmard-matnr
+      IMPORTING is_movement TYPE ty_movement
+                iv_matnr    TYPE zmard-matnr
                 iv_quantity TYPE i
                 iv_value    TYPE zmbew-salk3
       RAISING   zcx_erp.
 
     "! Units go out. Returns what they cost.
     CLASS-METHODS issue
-      IMPORTING iv_matnr       TYPE zmard-matnr
+      IMPORTING is_movement    TYPE ty_movement
+                iv_matnr       TYPE zmard-matnr
                 iv_quantity    TYPE i
       RETURNING VALUE(rv_cost) TYPE zmbew-salk3
       RAISING   zcx_erp.
@@ -36,7 +52,8 @@ CLASS zcl_erp_stock DEFINITION PUBLIC FINAL CREATE PRIVATE.
       IMPORTING iv_quantity TYPE i
       RAISING   zcx_erp.
     CLASS-METHODS change
-      IMPORTING iv_matnr    TYPE zmard-matnr
+      IMPORTING is_movement TYPE ty_movement
+                iv_matnr    TYPE zmard-matnr
                 iv_quantity TYPE i
                 iv_value    TYPE zmbew-salk3
       RAISING   zcx_erp.
@@ -71,7 +88,8 @@ CLASS zcl_erp_stock IMPLEMENTATION.
           iv_text = 'Stock cannot come in with a negative value'.
     ENDIF.
     zcl_erp_master=>material( iv_matnr ).
-    change( iv_matnr    = iv_matnr
+    change( is_movement = is_movement
+            iv_matnr    = iv_matnr
             iv_quantity = iv_quantity
             iv_value    = iv_value ).
   ENDMETHOD.
@@ -96,7 +114,8 @@ CLASS zcl_erp_stock IMPLEMENTATION.
                                        iv_whole  = lv_stock ).
     lv_less = 0 - iv_quantity.
     lv_minus = 0 - rv_cost.
-    change( iv_matnr    = iv_matnr
+    change( is_movement = is_movement
+            iv_matnr    = iv_matnr
             iv_quantity = lv_less
             iv_value    = lv_minus ).
   ENDMETHOD.
@@ -106,6 +125,20 @@ CLASS zcl_erp_stock IMPLEMENTATION.
     DATA ls_mard_after  TYPE zmard.
     DATA ls_mbew_before TYPE zmbew.
     DATA ls_mbew_after  TYPE zmbew.
+    DATA ls_mseg        TYPE zmseg.
+
+    MOVE-CORRESPONDING is_movement TO ls_mseg.
+    ls_mseg-mandt = sy-mandt.
+    ls_mseg-matnr = iv_matnr.
+    ls_mseg-lgort = c_main_store.
+    ls_mseg-shkzg = 'S'.
+    IF iv_quantity < 0.
+      ls_mseg-shkzg = 'H'.
+    ENDIF.
+    ls_mseg-menge = abs( iv_quantity ).
+    ls_mseg-waers = zcl_erp_master=>currency( ).
+    ls_mseg-dmbtr = abs( iv_value ).
+    zcl_erp_store=>insert_row( iv_table = 'ZMSEG' is_row = ls_mseg ).
 
     SELECT SINGLE * FROM zmard INTO ls_mard_before
       WHERE mandt = sy-mandt AND matnr = iv_matnr AND lgort = c_main_store.
@@ -134,7 +167,7 @@ CLASS zcl_erp_stock IMPLEMENTATION.
     ELSE.
       ls_mbew_after-mandt = sy-mandt.
       ls_mbew_after-matnr = iv_matnr.
-      ls_mbew_after-waers = c_currency.
+      ls_mbew_after-waers = ls_mseg-waers.
       ls_mbew_after-salk3 = iv_value.
       zcl_erp_store=>insert_row( iv_table = 'ZMBEW' is_row = ls_mbew_after ).
     ENDIF.

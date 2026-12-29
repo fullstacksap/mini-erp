@@ -1,6 +1,7 @@
 CLASS ltcl_master DEFINITION FINAL FOR TESTING DURATION SHORT RISK LEVEL HARMLESS.
   PRIVATE SECTION.
     METHODS seed_data_is_there FOR TESTING RAISING zcx_erp.
+    METHODS every_event_has_an_account FOR TESTING RAISING zcx_erp.
     METHODS names_the_missing_customer FOR TESTING.
     METHODS names_the_missing_material FOR TESTING.
     METHODS names_the_missing_account FOR TESTING.
@@ -18,6 +19,17 @@ CLASS ltcl_master IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals( act = ls_mara-meins exp = 'EA' ).
     ls_ska1 = zcl_erp_master=>gl_account( '110000' ).
     cl_abap_unit_assert=>assert_equals( act = ls_ska1-mitkz exp = 'D' ).
+  ENDMETHOD.
+
+  METHOD every_event_has_an_account.
+    DATA lt_event TYPE STANDARD TABLE OF zt030 WITH DEFAULT KEY.
+    DATA ls_event TYPE zt030.
+
+    SELECT * FROM zt030 INTO TABLE lt_event WHERE mandt = sy-mandt.
+    cl_abap_unit_assert=>assert_equals( act = lines( lt_event ) exp = 7 ).
+    LOOP AT lt_event INTO ls_event.
+      zcl_erp_master=>gl_account( zcl_erp_master=>account_for( ls_event-ktosl ) ).
+    ENDLOOP.
   ENDMETHOD.
 
   METHOD names_the_missing_customer.

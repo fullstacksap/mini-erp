@@ -64,3 +64,38 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** whole numbers. HomeCrew sells air-cons, and half an air-con is a mistake.
 - **Trade-off:** selling copper pipe by the metre would need a new type in every item table.
 - **To a client:** "The system cannot record half an air-con. A rule the data type enforces needs no training."
+
+## 10. One journal, and everything posts through it
+
+- **Options:** each process writes its own ledger lines, or one class does it for all.
+- **Choice:** `ZCL_ERP_JOURNAL=>POST`. It checks the period, every account, every amount and the balance before it writes the first row. Purchasing will use the same method.
+- **Trade-off:** a new kind of posting has to fit this shape.
+- **To a client:** "There is one gate to the ledger, and it counts both sides before it opens. A sales bug can stop a sale, but it cannot unbalance your books."
+
+## 11. Balances are added up, never stored
+
+- **Options:** keep a running total per account, or add up the journal when asked.
+- **Choice:** add it up. ERPNext takes the same view of its ledger entries, and it means the trial balance cannot disagree with the documents behind it.
+- **Trade-off:** slow with millions of entries. A real system keeps totals or uses a column store.
+- **To a client:** "The balance is the documents, counted. There is no second number to reconcile."
+
+## 12. Accounts are assigned to events
+
+- **Options:** write account numbers in the code, or look them up.
+- **Choice:** the code says `COGS` and table `ZT030` says which account that is.
+- **Trade-off:** one more table to understand before you can follow a posting.
+- **To a client:** "Your accountant can change the chart of accounts without a developer. The process stays the same."
+
+## 13. Receivables is an account of customers
+
+- **Options:** treat it like any account, or require a customer on every item.
+- **Choice:** require it. The account and the list of open items are then the same rows, seen two ways.
+- **Trade-off:** no manual correction on receivables without naming a customer.
+- **To a client:** "If the ledger says customers owe you 3,240, we can say who. The two can never differ, because they are the same data."
+
+## 14. Day one is posted, not loaded
+
+- **Options:** put opening balances straight into the tables, or post them.
+- **Choice:** `ZCL_ERP_OPENING` receives the stock and posts inventory against equity through the normal classes. `ZOPBAL` holds the quantities.
+- **Trade-off:** somebody has to call it once. The service does that when the journal is empty.
+- **To a client:** "Migration uses the same rules as daily business. If the opening balance is wrong, the system refuses it on day one and not at year end."
