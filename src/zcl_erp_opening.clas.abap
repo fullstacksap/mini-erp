@@ -33,6 +33,8 @@ CLASS zcl_erp_opening IMPLEMENTATION.
     DELETE FROM zvbap WHERE mandt = sy-mandt.
     DELETE FROM zlikp WHERE mandt = sy-mandt.
     DELETE FROM zlips WHERE mandt = sy-mandt.
+    DELETE FROM zvbrk WHERE mandt = sy-mandt.
+    DELETE FROM zvbrp WHERE mandt = sy-mandt.
     DELETE FROM zbkpf WHERE mandt = sy-mandt.
     DELETE FROM zbseg WHERE mandt = sy-mandt.
     DELETE FROM zmseg WHERE mandt = sy-mandt.
