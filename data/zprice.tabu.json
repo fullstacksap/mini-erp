@@ -1,0 +1,16 @@
+[
+ {
+  "MANDT": "123",
+  "MATNR": "AC-1000",
+  "DATAB": "20260101",
+  "WAERS": "MYR",
+  "KBETR": 1500
+ },
+ {
+  "MANDT": "123",
+  "MATNR": "AC-2000",
+  "DATAB": "20260101",
+  "WAERS": "MYR",
+  "KBETR": 4200
+ }
+]
