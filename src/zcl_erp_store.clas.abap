@@ -34,6 +34,7 @@ CLASS zcl_erp_store IMPLEMENTATION.
           iv_code = 'DUPLICATE_ROW'
           iv_text = |{ iv_table } already has a row with this key|.
     ENDIF.
+    zcl_erp_step=>note( iv_table = iv_table is_after = is_row ).
   ENDMETHOD.
 
   METHOD update_row.
@@ -54,5 +55,6 @@ CLASS zcl_erp_store IMPLEMENTATION.
           iv_code = 'WRITE_FAILED'
           iv_text = |{ iv_table } could not be written|.
     ENDIF.
+    zcl_erp_step=>note( iv_table = iv_table is_before = is_before is_after = is_after ).
   ENDMETHOD.
 ENDCLASS.

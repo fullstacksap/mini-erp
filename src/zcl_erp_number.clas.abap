@@ -17,6 +17,7 @@ CLASS zcl_erp_number DEFINITION PUBLIC FINAL CREATE PRIVATE.
                  billing  TYPE znriv-object VALUE 'BILLING',
                  matdoc   TYPE znriv-object VALUE 'MATDOC',
                  journal  TYPE znriv-object VALUE 'JOURNAL',
+                 step     TYPE znriv-object VALUE 'STEP',
                END OF c_range.
 
     CLASS-METHODS next

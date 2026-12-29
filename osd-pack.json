@@ -39,6 +39,13 @@
   },
   "tiles": [
     {
+      "id": "mini-erp-what-changed",
+      "title": "What changed?",
+      "subtitle": "Run a step and watch",
+      "icon": "sap-icon://play",
+      "url": "/app/mini-erp/index.html"
+    },
+    {
       "id": "mini-erp-orders",
       "type": "dynamic",
       "title": "Sales orders",

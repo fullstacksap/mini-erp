@@ -168,6 +168,40 @@ entities:
       Debit: {type: "Decimal(15,2)", label: Debit}
       Credit: {type: "Decimal(15,2)", label: Credit}
       Currency: {type: String(5), label: Currency}
+  # what every business step wrote, field by field
+  Step:
+    set: StepSet
+    keys: [Step]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Step: {type: String(10), label: Step}
+      StepType: {type: String(10), label: Type}
+      SalesOrder: {type: String(10), label: Sales order}
+      Document: {type: String(10), label: Document}
+      Text: {type: String(80), label: Text}
+      StepDate: {type: Date, label: Date}
+      StepTime: {type: String(8), label: Time}
+  StepChange:
+    set: StepChangeSet
+    keys: [Step, Sequence]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Step: {type: String(10), label: Step}
+      Sequence: {type: String(6), label: Line}
+      RowNumber: {type: Int32, label: Row}
+      TableName: {type: String(30), label: Table}
+      TableText: {type: String(60), label: Table name}
+      SapTable: {type: String(30), label: On an SAP system}
+      Operation: {type: String(1), label: New or changed}
+      FieldName: {type: String(30), label: Field}
+      FieldText: {type: String(60), label: Field name}
+      IsKey: {type: Boolean, label: Key}
+      OldValue: {type: String(60), label: Before}
+      NewValue: {type: String(60), label: Now}
 
 associations:
   SalesOrderToItems:

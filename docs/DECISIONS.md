@@ -190,3 +190,37 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** the server's. The runtime keeps its clock in UTC, so in Kuala Lumpur a posting before 8 in the morning carries yesterday's date.
 - **Trade-off:** that is wrong for a real company in Malaysia. It needs a company time zone, which M1 does not have.
 - **To a client:** "The posting date decides which month a sale belongs to. Before go-live we set your time zone, not the server's."
+
+## 28. "What changed?": two columns that stay level
+
+This is the screen people should remember. Three concepts were sketched:
+
+- **The receipt.** Every step prints a strip of paper with its rows, and the strips form a roll. Honest and cheap, but you read it. You do not see that anything balances.
+- **The cut-open shop.** A section through a building: desk, store room, truck, bank. Goods and coins travel between rooms. Lively, but money that travels suggests cash, and most of accounting is not cash.
+- **The level.** The ledger as two columns of blocks, debit and credit, with one line across the top.
+
+**Choice:** the level, with the store room and the desk of the second concept beside it. It shows the one idea that beginners miss: some steps make both columns grow, some only swap blocks inside one column, and none can tilt the line. The step log is below it as real rows.
+
+- **Trade-off:** small amounts are hard to see. 240 of tax is a thin stripe next to 10,000 of equity, so every block has a label outside the column.
+- **To a client:** "You can watch a posting instead of reading about it. If the line ever tilted, you would see it before your auditor does."
+
+What was taken from others, as ideas:
+
+- **SQL Murder Mystery:** a beginner and an expert use the same data, and nobody needs to register. Here the story and the rows are on one page.
+- **Oh My Git!:** its levels act on a real repository. Here every picture is a real posting, and nothing is simulated.
+- **SQLBolt:** one small idea per step, with the result right beside it. Its site could not be opened during this work, so this is from general knowledge of it.
+- **ERPNext:** each stock movement has ledger entries that point to the same voucher. `ZBKPF-AWKEY` does that here.
+
+## 29. The picture is drawn from the rows
+
+- **Options:** ask the ERP for balances after each step, or rebuild them from the rows it wrote.
+- **Choice:** rebuild. `ZCL_ERP_STEP` keeps every field of every written row, in the same unit of work as the step. The page adds them up, and compares the result with the ERP's trial balance in its footer.
+- **Trade-off:** the log is larger than the data, and the page loads all of it. After some hundred steps it will be slow and should load in parts.
+- **To a client:** "The audit trail is written in the same moment as the posting. It can neither be forgotten nor say something else."
+
+## 30. Built files are in Git
+
+- **Options:** build the React app when the server starts, or commit the result.
+- **Choice:** commit `webapp/`. Whoever clones this needs no second toolchain. CI builds it again and fails if it differs.
+- **Trade-off:** changes to the app show up twice in a pull request.
+- **To a client:** "What was tested is what is delivered, byte for byte."

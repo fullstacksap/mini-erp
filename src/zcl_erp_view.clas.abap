@@ -124,6 +124,31 @@ CLASS zcl_erp_view DEFINITION PUBLIC FINAL CREATE PRIVATE.
              credit      TYPE zbseg-dmbtr,
              currency    TYPE zt001-waers,
            END OF ty_account.
+    TYPES: BEGIN OF ty_step,
+             step       TYPE zstep-stepid,
+             steptype   TYPE zstep-steptype,
+             salesorder TYPE zstep-vbeln,
+             document   TYPE zstep-document,
+             text       TYPE zstep-text,
+             stepdate   TYPE zstep-erdat,
+             steptime   TYPE c LENGTH 8,
+           END OF ty_step.
+    TYPES: BEGIN OF ty_change,
+             step      TYPE zstepr-stepid,
+             sequence  TYPE zstepr-seqnr,
+             rownumber TYPE i,
+             tablename TYPE zstepr-tabname,
+             tabletext TYPE zgloss-text,
+             saptable  TYPE zgloss-sapname,
+             operation TYPE zstepr-rowchg,
+             fieldname TYPE zstepr-fieldname,
+             fieldtext TYPE zgloss-text,
+             iskey     TYPE abap_bool,
+             oldvalue  TYPE zstepr-valold,
+             newvalue  TYPE zstepr-valnew,
+           END OF ty_change.
+    TYPES ty_steps TYPE STANDARD TABLE OF ty_step WITH DEFAULT KEY.
+    TYPES ty_changes TYPE STANDARD TABLE OF ty_change WITH DEFAULT KEY.
     TYPES ty_customers TYPE STANDARD TABLE OF ty_customer WITH DEFAULT KEY.
     TYPES ty_materials TYPE STANDARD TABLE OF ty_material WITH DEFAULT KEY.
     TYPES ty_orders TYPE STANDARD TABLE OF ty_order WITH DEFAULT KEY.
@@ -164,6 +189,10 @@ CLASS zcl_erp_view DEFINITION PUBLIC FINAL CREATE PRIVATE.
     CLASS-METHODS accounts
       RETURNING VALUE(rt_accounts) TYPE ty_accounts
       RAISING   zcx_erp.
+    CLASS-METHODS steps
+      RETURNING VALUE(rt_steps) TYPE ty_steps.
+    CLASS-METHODS changes
+      RETURNING VALUE(rt_changes) TYPE ty_changes.
   PRIVATE SECTION.
     CLASS-METHODS next_step_text
       IMPORTING iv_next        TYPE csequence
@@ -482,6 +511,56 @@ CLASS zcl_erp_view IMPLEMENTATION.
       ls_account-credit = ls_balance-credit.
       ls_account-currency = zcl_erp_master=>currency( ).
       APPEND ls_account TO rt_accounts.
+    ENDLOOP.
+  ENDMETHOD.
+
+  METHOD steps.
+    DATA lt_zstep TYPE STANDARD TABLE OF zstep WITH DEFAULT KEY.
+    DATA ls_zstep TYPE zstep.
+    DATA ls_step  TYPE ty_step.
+
+    SELECT * FROM zstep INTO TABLE lt_zstep WHERE mandt = sy-mandt ORDER BY stepid.
+    LOOP AT lt_zstep INTO ls_zstep.
+      ls_step-step = ls_zstep-stepid.
+      ls_step-steptype = ls_zstep-steptype.
+      ls_step-salesorder = ls_zstep-vbeln.
+      ls_step-document = ls_zstep-document.
+      ls_step-text = ls_zstep-text.
+      ls_step-stepdate = ls_zstep-erdat.
+      ls_step-steptime = |{ ls_zstep-erzet TIME = ISO }|.
+      APPEND ls_step TO rt_steps.
+    ENDLOOP.
+  ENDMETHOD.
+
+  METHOD changes.
+    DATA lt_field  TYPE STANDARD TABLE OF zstepr WITH DEFAULT KEY.
+    DATA ls_field  TYPE zstepr.
+    DATA lt_gloss  TYPE STANDARD TABLE OF zgloss WITH DEFAULT KEY.
+    DATA ls_gloss  TYPE zgloss.
+    DATA ls_change TYPE ty_change.
+
+    SELECT * FROM zgloss INTO TABLE lt_gloss WHERE mandt = sy-mandt.
+    SELECT * FROM zstepr INTO TABLE lt_field WHERE mandt = sy-mandt ORDER BY stepid seqnr.
+    LOOP AT lt_field INTO ls_field.
+      CLEAR: ls_change, ls_gloss.
+      ls_change-step = ls_field-stepid.
+      ls_change-sequence = ls_field-seqnr.
+      ls_change-rownumber = ls_field-rownr.
+      ls_change-tablename = ls_field-tabname.
+      ls_change-operation = ls_field-rowchg.
+      ls_change-fieldname = ls_field-fieldname.
+      ls_change-oldvalue = ls_field-valold.
+      ls_change-newvalue = ls_field-valnew.
+      READ TABLE lt_gloss INTO ls_gloss
+        WITH KEY tabname = ls_field-tabname fieldname = space.
+      ls_change-tabletext = ls_gloss-text.
+      ls_change-saptable = ls_gloss-sapname.
+      CLEAR ls_gloss.
+      READ TABLE lt_gloss INTO ls_gloss
+        WITH KEY tabname = ls_field-tabname fieldname = ls_field-fieldname.
+      ls_change-fieldtext = ls_gloss-text.
+      ls_change-iskey = ls_gloss-keyflag.
+      APPEND ls_change TO rt_changes.
     ENDLOOP.
   ENDMETHOD.
 ENDCLASS.
