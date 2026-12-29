@@ -13,6 +13,16 @@ CLASS zcl_erp_master DEFINITION PUBLIC FINAL CREATE PRIVATE.
       IMPORTING iv_saknr       TYPE csequence
       RETURNING VALUE(rs_ska1) TYPE zska1
       RAISING   zcx_erp.
+
+    "! The account a business event posts to, such as SALES or COGS. The
+    "! process classes name the event, ZT030 names the account.
+    CLASS-METHODS account_for
+      IMPORTING iv_event        TYPE zt030-ktosl
+      RETURNING VALUE(rv_saknr) TYPE zska1-saknr
+      RAISING   zcx_erp.
+    CLASS-METHODS currency
+      RETURNING VALUE(rv_waers) TYPE zt001-waers
+      RAISING   zcx_erp.
 ENDCLASS.
 
 CLASS zcl_erp_master IMPLEMENTATION.
@@ -55,6 +65,27 @@ CLASS zcl_erp_master IMPLEMENTATION.
         EXPORTING
           iv_code = 'NO_ACCOUNT'
           iv_text = |There is no GL account "{ iv_saknr }"|.
+    ENDIF.
+  ENDMETHOD.
+
+  METHOD account_for.
+    SELECT SINGLE saknr FROM zt030 INTO rv_saknr
+      WHERE mandt = sy-mandt AND ktosl = iv_event.
+    IF sy-subrc <> 0.
+      RAISE EXCEPTION TYPE zcx_erp
+        EXPORTING
+          iv_code = 'NO_ACCOUNT_FOR_EVENT'
+          iv_text = |No GL account is assigned to { iv_event }|.
+    ENDIF.
+  ENDMETHOD.
+
+  METHOD currency.
+    SELECT SINGLE waers FROM zt001 INTO rv_waers WHERE mandt = sy-mandt.
+    IF sy-subrc <> 0.
+      RAISE EXCEPTION TYPE zcx_erp
+        EXPORTING
+          iv_code = 'NO_COMPANY'
+          iv_text = 'The company is not set up'.
     ENDIF.
   ENDMETHOD.
 ENDCLASS.

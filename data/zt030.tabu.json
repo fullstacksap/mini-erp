@@ -1,0 +1,44 @@
+[
+ {
+  "MANDT": "123",
+  "KTOSL": "BANK",
+  "SAKNR": "100000",
+  "TEXT": "Money received"
+ },
+ {
+  "MANDT": "123",
+  "KTOSL": "RECV",
+  "SAKNR": "110000",
+  "TEXT": "What customers owe"
+ },
+ {
+  "MANDT": "123",
+  "KTOSL": "STOCK",
+  "SAKNR": "120000",
+  "TEXT": "Goods in the store"
+ },
+ {
+  "MANDT": "123",
+  "KTOSL": "TAX",
+  "SAKNR": "220000",
+  "TEXT": "Tax collected for the state"
+ },
+ {
+  "MANDT": "123",
+  "KTOSL": "EQUITY",
+  "SAKNR": "300000",
+  "TEXT": "What the owners put in"
+ },
+ {
+  "MANDT": "123",
+  "KTOSL": "SALES",
+  "SAKNR": "400000",
+  "TEXT": "Goods and services sold"
+ },
+ {
+  "MANDT": "123",
+  "KTOSL": "COGS",
+  "SAKNR": "500000",
+  "TEXT": "What the sold goods cost"
+ }
+]
