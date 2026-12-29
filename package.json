@@ -1,0 +1,15 @@
+{
+  "name": "mini-erp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A small learning ERP in ABAP, running on open-steamgate",
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=22.18"},
+  "scripts": {
+    "setup": "node scripts/osd.mjs setup",
+    "start": "node scripts/osd.mjs start",
+    "unit": "node scripts/osd.mjs unit",
+    "test": "node --test scripts/*.test.mjs && node scripts/osd.mjs test"
+  }
+}
