@@ -109,6 +109,14 @@ CLASS zcl_zerp_dpc_ext IMPLEMENTATION.
         CREATE DATA er_rows TYPE zcl_erp_view=>ty_accounts.
         ASSIGN er_rows->* TO <lt_rows>.
         <lt_rows> = zcl_erp_view=>accounts( ).
+      WHEN 'StepSet'.
+        CREATE DATA er_rows TYPE zcl_erp_view=>ty_steps.
+        ASSIGN er_rows->* TO <lt_rows>.
+        <lt_rows> = zcl_erp_view=>steps( ).
+      WHEN 'StepChangeSet'.
+        CREATE DATA er_rows TYPE zcl_erp_view=>ty_changes.
+        ASSIGN er_rows->* TO <lt_rows>.
+        <lt_rows> = zcl_erp_view=>changes( ).
       WHEN OTHERS.
         RAISE EXCEPTION TYPE zcx_erp
           EXPORTING
@@ -204,8 +212,8 @@ CLASS zcl_zerp_dpc_ext IMPLEMENTATION.
         open_the_books( ).
         lr_order = row_by_id( iv_set = `SalesOrderSet`
                               iv_key = `SalesOrder`
-                              iv_id  = zcl_erp_order=>create( is_header = ls_header
-                                                              it_items  = lt_items ) ).
+                              iv_id  = zcl_erp_process=>take_order( is_header = ls_header
+                                                                    it_items  = lt_items ) ).
       CATCH zcx_erp INTO lx_erp.
         refuse( lx_erp ).
     ENDTRY.
@@ -229,19 +237,19 @@ CLASS zcl_zerp_dpc_ext IMPLEMENTATION.
         CASE iv_action_name.
           WHEN 'DeliverOrder'.
             lv_id = parameter( it_parameter = it_parameter iv_name = `SalesOrder` ).
-            lv_id = zcl_erp_delivery=>create( lv_id ).
+            lv_id = zcl_erp_process=>plan_delivery( lv_id ).
             er_data = row_by_id( iv_set = `DeliverySet` iv_key = `Delivery` iv_id = lv_id ).
           WHEN 'PostGoodsIssue'.
             lv_id = parameter( it_parameter = it_parameter iv_name = `Delivery` ).
-            zcl_erp_delivery=>post_goods_issue( iv_vbeln = lv_id iv_date = lv_date ).
+            zcl_erp_process=>ship( iv_delivery = lv_id iv_date = lv_date ).
             er_data = row_by_id( iv_set = `DeliverySet` iv_key = `Delivery` iv_id = lv_id ).
           WHEN 'BillDelivery'.
             lv_id = parameter( it_parameter = it_parameter iv_name = `Delivery` ).
-            lv_id = zcl_erp_billing=>create( iv_delivery = lv_id iv_date = lv_date ).
+            lv_id = zcl_erp_process=>bill( iv_delivery = lv_id iv_date = lv_date ).
             er_data = row_by_id( iv_set = `InvoiceSet` iv_key = `Invoice` iv_id = lv_id ).
           WHEN 'ReceivePayment'.
             lv_id = parameter( it_parameter = it_parameter iv_name = `Invoice` ).
-            zcl_erp_payment=>receive( iv_invoice = lv_id iv_date = lv_date ).
+            zcl_erp_process=>collect( iv_invoice = lv_id iv_date = lv_date ).
             er_data = row_by_id( iv_set = `InvoiceSet` iv_key = `Invoice` iv_id = lv_id ).
           WHEN 'StartOver'.
             zcl_erp_opening=>start_over( ).
