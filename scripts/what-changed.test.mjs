@@ -1,0 +1,84 @@
+// The signature screen: one sale, one attempt to cheat, and time travel.
+import assert from "node:assert/strict";
+import {after, before, test} from "node:test";
+import {openBrowser} from "./browser.mjs";
+import {Server, Service} from "./server.mjs";
+
+const server = new Server(8199);
+const erp = new Service(server.base);
+let browser, page;
+const errors = [];
+
+before(async () => {
+  await server.start();
+  browser = await openBrowser();
+  page = await browser.newPage({viewport: {width: 1280, height: 1500}});
+  page.setDefaultTimeout(20_000);
+  page.on("pageerror", (error) => errors.push(error.message));
+}, {timeout: 180_000});
+after(async () => {
+  await browser?.close();
+  await server.remove();
+});
+
+const press = (name) => page.getByRole("button", {name}).click();
+const total = (text) => page.getByLabel("Total of both sides").getByText(text, {exact: true}).waitFor();
+const title = (text) => page.getByRole("heading", {name: text}).waitFor();
+const units = async () => Number(await page.locator(".count b").first().innerText());
+async function shot(name) {
+  if (!process.env.SHOTS) return;
+  await page.waitForTimeout(1800);
+  await page.screenshot({path: `${process.env.SHOTS}/${name}.png`});
+}
+
+test("one sale, step by step", {timeout: 120_000}, async () => {
+  await page.goto(`${server.base}/app/mini-erp/index.html`);
+  await title("The shelf is full");
+  await total("10,000");
+  await shot("w0");
+  await press("Take the order");
+  await title("wants 2 air-cons");
+  await total("10,000");
+  await press("Plan the delivery");
+  await title("2 air-cons set aside");
+  await shot("w2");
+  assert.equal(await units(), 10);
+
+  await press("Try to cheat");
+  await page.getByText("The books are closed for 2025-12-31. No row was written.").waitFor();
+  await shot("w2-refused");
+  assert.equal((await erp.balances()).Inventory, 10000);
+
+  await press("Ship the goods");
+  await title("The goods left");
+  await page.locator(".count b").getByText("8", {exact: true}).waitFor();
+  await total("10,000");
+  await shot("w3");
+  await press("Send the invoice");
+  await title("Now it is a sale");
+  await total("13,240");
+  await shot("w4");
+  await press("Collect the payment");
+  await title("The debt became money");
+  await total("13,240");
+  await page.getByText("matches the ERP's own trial balance, 13,240 on both sides").waitFor();
+  await shot("w5");
+  assert.deepEqual(errors, []);
+});
+
+test("an earlier step shows the company as it was", async () => {
+  await page.getByRole("button", {name: "1 Order"}).click();
+  await title("wants 2 air-cons");
+  await total("10,000");
+  assert.equal(await units(), 10);
+});
+
+test("the rows on the screen are the rows in the tables", async () => {
+  await page.getByRole("button", {name: "4 Bill"}).click();
+  await title("Now it is a sale");
+  const [invoice] = await erp.read("InvoiceSet");
+  const grid = page.getByLabel("Rows of ZVBRK");
+  for (const value of [invoice.Invoice, invoice.Delivery, invoice.JournalEntry, invoice.NetAmount]) {
+    await grid.getByText(value).first().waitFor();
+  }
+});
