@@ -1,0 +1,8 @@
+{
+  "name": "mini-erp",
+  "description": "A small learning ERP: sell, deliver, bill, collect",
+  "package": "$MINI_ERP",
+  "order": 100,
+  "osd": ">=0.7.3140",
+  "abap": ["src"]
+}
