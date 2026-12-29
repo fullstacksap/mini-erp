@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog title="New sales order" contentWidth="42rem">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <MessageStrip text="{draft>/refusal}" type="Error" showIcon="true" visible="{= ${draft>/refusal} !== ''}" class="sapUiSmallMarginBottom"/>
+        <Label text="Customer" labelFor="customer" required="true"/>
+        <Select id="customer" width="100%" forceSelection="false" selectedKey="{draft>/customer}" items="{/CustomerSet}">
+          <core:ListItem key="{Customer}" text="{Name}" additionalText="{City}"/>
+        </Select>
+        <Table items="{draft>/items}" class="sapUiSmallMarginTop">
+          <columns>
+            <Column><Label text="Material" required="true"/></Column>
+            <Column width="9rem"><Label text="Quantity" required="true"/></Column>
+            <Column width="3.5rem"/>
+          </columns>
+          <items>
+            <ColumnListItem vAlign="Middle">
+              <Select width="100%" forceSelection="false" showSecondaryValues="true" selectedKey="{draft>material}"
+                items="{path: '/MaterialSet', templateShareable: false}" ariaLabelledBy="materialLabel">
+                <core:ListItem key="{Material}" text="{Description}"
+                  additionalText="{parts: ['Price', 'Available', 'Currency'], formatter: '.priceAndStock'}"/>
+              </Select>
+              <StepInput min="1" value="{draft>quantity}"/>
+              <Button icon="sap-icon://decline" type="Transparent" tooltip="Remove this item" press=".onRemoveItem"
+                enabled="{= ${draft>/items}.length > 1}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+        <core:InvisibleText id="materialLabel" text="Material"/>
+        <Button text="Add an item" type="Transparent" icon="sap-icon://add" press=".onAddItem"/>
+      </VBox>
+    </content>
+    <beginButton><Button text="Save order" type="Emphasized" press=".onSave"/></beginButton>
+    <endButton><Button text="Cancel" press=".onCancel"/></endButton>
+  </Dialog>
+</core:FragmentDefinition>

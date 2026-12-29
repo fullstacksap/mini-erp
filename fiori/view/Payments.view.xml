@@ -1,0 +1,55 @@
+<mvc:View controllerName="fullstacksap.minierp.controller.Payments" displayBlock="true" height="100%"
+  xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <f:DynamicPage fitContent="false">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="Incoming payments"/></f:heading>
+        <f:expandedContent><Text text="A payment settles one invoice in full. Money moves from what customers owe to the bank."/></f:expandedContent>
+        <f:snappedContent><Text text="A payment settles one invoice in full."/></f:snappedContent>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:content>
+      <VBox>
+        <Table id="open" noDataText="Nobody owes anything."
+          items="{path: '/InvoiceSet', filters: [{path: 'NextStep', operator: 'EQ', value1: 'COLLECT'}]}">
+          <headerToolbar><Toolbar><Title text="Still open" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Invoice"/></Column>
+            <Column><Text text="Customer"/></Column>
+            <Column hAlign="End"><Text text="Still open"/></Column>
+            <Column hAlign="End"/>
+          </columns>
+          <items>
+            <ColumnListItem vAlign="Middle">
+              <ObjectIdentifier title="{Invoice}"/>
+              <Text text="{CustomerName}"/>
+              <ObjectNumber number="{parts: ['OpenAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="true"/>
+              <Button text="Record payment" press=".onCollect"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+        <Table id="list" noDataText="No payments yet." class="sapUiMediumMarginTop"
+          items="{path: '/InvoiceSet', filters: [{path: 'NextStep', operator: 'EQ', value1: 'DONE'}]}">
+          <headerToolbar><Toolbar><Title text="Received" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Payment"/></Column>
+            <Column><Text text="Customer"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Settled invoice"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Paid on"/></Column>
+            <Column hAlign="End"><Text text="Amount"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Navigation" press=".onRow" data:route="invoice" data:id="{Invoice}">
+              <ObjectIdentifier title="{Payment}"/>
+              <Text text="{CustomerName}"/>
+              <Text text="{Invoice}"/>
+              <Text text="{path: 'PaymentDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium', UTC: true}}"/>
+              <ObjectNumber number="{parts: ['GrossAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

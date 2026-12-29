@@ -1,0 +1,216 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "fullstacksap.minierp",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": [
+        ""
+      ],
+      "fallbackLocale": ""
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": {
+      "version": "0.1.0"
+    },
+    "dataSources": {
+      "erp": {
+        "uri": "../../../../opu/odata/sap/ZERP_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ErpSalesOrder-manage": {
+          "semanticObject": "ErpSalesOrder",
+          "action": "manage",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        },
+        "ErpDelivery-manage": {
+          "semanticObject": "ErpDelivery",
+          "action": "manage",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        },
+        "ErpInvoice-manage": {
+          "semanticObject": "ErpInvoice",
+          "action": "manage",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        },
+        "ErpPayment-manage": {
+          "semanticObject": "ErpPayment",
+          "action": "manage",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        },
+        "ErpTrialBalance-display": {
+          "semanticObject": "ErpTrialBalance",
+          "action": "display",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "fullstacksap.minierp.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "fullstacksap.minierp.i18n.i18n",
+          "supportedLocales": [
+            ""
+          ],
+          "fallbackLocale": ""
+        }
+      },
+      "": {
+        "dataSource": "erp",
+        "preload": true,
+        "settings": {
+          "defaultCountMode": "Inline",
+          "defaultBindingMode": "OneWay",
+          "useBatch": true
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "fullstacksap.minierp.view",
+        "controlId": "pages",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "start",
+          "pattern": "",
+          "target": []
+        },
+        {
+          "name": "order",
+          "pattern": "order/{id}",
+          "target": [
+            "order"
+          ]
+        },
+        {
+          "name": "delivery",
+          "pattern": "delivery/{id}",
+          "target": [
+            "delivery"
+          ]
+        },
+        {
+          "name": "invoice",
+          "pattern": "invoice/{id}",
+          "target": [
+            "invoice"
+          ]
+        },
+        {
+          "name": "account",
+          "pattern": "account/{id}",
+          "target": [
+            "account"
+          ]
+        }
+      ],
+      "targets": {
+        "orders": {
+          "name": "Orders",
+          "id": "orders",
+          "level": 1
+        },
+        "order": {
+          "name": "Order",
+          "id": "order",
+          "level": 2
+        },
+        "deliveries": {
+          "name": "Deliveries",
+          "id": "deliveries",
+          "level": 1
+        },
+        "delivery": {
+          "name": "Delivery",
+          "id": "delivery",
+          "level": 2
+        },
+        "invoices": {
+          "name": "Invoices",
+          "id": "invoices",
+          "level": 1
+        },
+        "invoice": {
+          "name": "Invoice",
+          "id": "invoice",
+          "level": 2
+        },
+        "payments": {
+          "name": "Payments",
+          "id": "payments",
+          "level": 1
+        },
+        "accounts": {
+          "name": "Accounts",
+          "id": "accounts",
+          "level": 1
+        },
+        "account": {
+          "name": "Account",
+          "id": "account",
+          "level": 2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<mvc:View controllerName="fullstacksap.minierp.controller.Accounts" displayBlock="true" height="100%"
+  xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <f:DynamicPage fitContent="true">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="Trial balance"/></f:heading>
+        <f:expandedContent><Text text="Every account of the company. Debits and credits are always equal, because no entry gets in that is not."/></f:expandedContent>
+        <f:snappedContent><Text text="Every account of the company. Debits and credits are always equal, because no entry gets in that is not."/></f:snappedContent>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:content>
+      <Table id="list" growing="true" growingThreshold="30" noDataText="" items="{path: '/AccountSet', events: {dataReceived: '.onBalances'}}">
+        <columns>
+          <Column><Text text="Account"/><footer><Label text="Total" design="Bold"/></footer></Column>
+          <Column hAlign="End"><Text text="Debit"/><footer><ObjectNumber number="{totals>/debit}" unit="{totals>/currency}"/></footer></Column>
+          <Column hAlign="End"><Text text="Credit"/><footer><ObjectNumber number="{totals>/credit}" unit="{totals>/currency}"/></footer></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation" press=".onRow" data:route="account" data:id="{Account}">
+            <ObjectIdentifier title="{Name}" text="{Account}"/>
+            <Text text="{parts: ['Debit', 'Currency'], formatter: '.amountOrNothing'}"/>
+            <Text text="{parts: ['Credit', 'Currency'], formatter: '.amountOrNothing'}"/>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>
