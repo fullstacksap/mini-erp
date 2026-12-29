@@ -29,6 +29,8 @@ CLASS zcl_erp_opening IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD start_over.
+    DELETE FROM zvbak WHERE mandt = sy-mandt.
+    DELETE FROM zvbap WHERE mandt = sy-mandt.
     DELETE FROM zbkpf WHERE mandt = sy-mandt.
     DELETE FROM zbseg WHERE mandt = sy-mandt.
     DELETE FROM zmseg WHERE mandt = sy-mandt.
