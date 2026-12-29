@@ -1,0 +1,221 @@
+# The OData V2 service of the ERP. The runtime's build generates the model
+# from this file. ZCL_ZERP_DPC_EXT serves it, and has no business logic: it
+# hands every request to the classes in this folder.
+project: ZERP
+service: ZERP_SRV
+model: ZERP_MDL
+description: "Mini ERP: sell, deliver, bill, collect"
+
+entities:
+  Customer:
+    set: CustomerSet
+    keys: [Customer]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Customer: {type: String(10), label: Customer}
+      Name: {type: String(40), label: Name}
+      City: {type: String(30), label: City}
+      OpenAmount: {type: "Decimal(15,2)", label: Owes}
+      Currency: {type: String(5), label: Currency}
+  Material:
+    set: MaterialSet
+    keys: [Material]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Material: {type: String(18), label: Material}
+      Description: {type: String(40), label: Description}
+      Unit: {type: String(3), label: Unit}
+      Stock: {type: Int32, label: In stock}
+      Available: {type: Int32, label: Available}
+      StockValue: {type: "Decimal(15,2)", label: Stock value}
+      Price: {type: "Decimal(15,2)", label: Price}
+      Currency: {type: String(5), label: Currency}
+  SalesOrder:
+    set: SalesOrderSet
+    keys: [SalesOrder]
+    creatable: true
+    updatable: false
+    deletable: false
+    properties:
+      SalesOrder: {type: String(10), label: Sales order}
+      OrderDate: {type: Date, label: Ordered on}
+      Customer: {type: String(10), label: Customer}
+      CustomerName: {type: String(40), label: Customer name}
+      NetAmount: {type: "Decimal(15,2)", label: Net}
+      TaxAmount: {type: "Decimal(15,2)", label: Tax}
+      GrossAmount: {type: "Decimal(15,2)", label: Total}
+      Currency: {type: String(5), label: Currency}
+      NextStep: {type: String(10), label: Next step code}
+      NextStepText: {type: String(30), label: Next step}
+  SalesOrderItem:
+    set: SalesOrderItemSet
+    keys: [SalesOrder, Item]
+    creatable: true
+    updatable: false
+    deletable: false
+    properties:
+      SalesOrder: {type: String(10), label: Sales order}
+      Item: {type: String(6), label: Item}
+      Material: {type: String(18), label: Material}
+      Description: {type: String(40), label: Description}
+      Quantity: {type: Int32, label: Quantity}
+      OpenQuantity: {type: Int32, label: Not delivered yet}
+      Unit: {type: String(3), label: Unit}
+      NetPrice: {type: "Decimal(15,2)", label: Price}
+      NetAmount: {type: "Decimal(15,2)", label: Net}
+      TaxRate: {type: "Decimal(5,2)", label: Tax rate}
+      TaxAmount: {type: "Decimal(15,2)", label: Tax}
+      Currency: {type: String(5), label: Currency}
+  Delivery:
+    set: DeliverySet
+    keys: [Delivery]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Delivery: {type: String(10), label: Delivery}
+      SalesOrder: {type: String(10), label: Sales order}
+      Customer: {type: String(10), label: Customer}
+      CustomerName: {type: String(40), label: Customer name}
+      DeliveryDate: {type: Date, label: Planned on}
+      GoodsIssueDate: {type: Date, label: Goods left on}
+      MaterialDocument: {type: String(10), label: Stock movement}
+      Invoice: {type: String(10), label: Invoice}
+      Quantity: {type: Int32, label: Units}
+      NextStep: {type: String(10), label: Next step code}
+      NextStepText: {type: String(30), label: Next step}
+  DeliveryItem:
+    set: DeliveryItemSet
+    keys: [Delivery, Item]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Delivery: {type: String(10), label: Delivery}
+      Item: {type: String(6), label: Item}
+      OrderItem: {type: String(6), label: Order item}
+      Material: {type: String(18), label: Material}
+      Description: {type: String(40), label: Description}
+      Quantity: {type: Int32, label: Quantity}
+  Invoice:
+    set: InvoiceSet
+    keys: [Invoice]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Invoice: {type: String(10), label: Invoice}
+      Delivery: {type: String(10), label: Delivery}
+      SalesOrder: {type: String(10), label: Sales order}
+      Customer: {type: String(10), label: Customer}
+      CustomerName: {type: String(40), label: Customer name}
+      InvoiceDate: {type: Date, label: Billed on}
+      NetAmount: {type: "Decimal(15,2)", label: Net}
+      TaxAmount: {type: "Decimal(15,2)", label: Tax}
+      GrossAmount: {type: "Decimal(15,2)", label: Total}
+      OpenAmount: {type: "Decimal(15,2)", label: Still open}
+      Currency: {type: String(5), label: Currency}
+      JournalEntry: {type: String(10), label: Journal entry}
+      Payment: {type: String(10), label: Payment}
+      PaymentDate: {type: Date, label: Paid on}
+      NextStep: {type: String(10), label: Next step code}
+      NextStepText: {type: String(30), label: Next step}
+  JournalEntry:
+    set: JournalEntrySet
+    keys: [JournalEntry]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      JournalEntry: {type: String(10), label: Journal entry}
+      EntryType: {type: String(2), label: Type}
+      PostingDate: {type: Date, label: Posted on}
+      Text: {type: String(50), label: Text}
+      SourceType: {type: String(8), label: Source type}
+      Source: {type: String(10), label: Source}
+      Amount: {type: "Decimal(15,2)", label: Amount}
+      Currency: {type: String(5), label: Currency}
+  JournalItem:
+    set: JournalItemSet
+    keys: [JournalEntry, Item]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      JournalEntry: {type: String(10), label: Journal entry}
+      Item: {type: String(3), label: Item}
+      Account: {type: String(10), label: Account}
+      AccountName: {type: String(50), label: Account name}
+      Debit: {type: "Decimal(15,2)", label: Debit}
+      Credit: {type: "Decimal(15,2)", label: Credit}
+      Customer: {type: String(10), label: Customer}
+      ClearedBy: {type: String(10), label: Settled by}
+      Currency: {type: String(5), label: Currency}
+  Account:
+    set: AccountSet
+    keys: [Account]
+    creatable: false
+    updatable: false
+    deletable: false
+    properties:
+      Account: {type: String(10), label: Account}
+      Name: {type: String(50), label: Name}
+      AccountType: {type: String(1), label: Type}
+      Debit: {type: "Decimal(15,2)", label: Debit}
+      Credit: {type: "Decimal(15,2)", label: Credit}
+      Currency: {type: String(5), label: Currency}
+
+associations:
+  SalesOrderToItems:
+    from: SalesOrder
+    to: SalesOrderItem
+    cardinality: 1:N
+    constraint: {SalesOrder: SalesOrder}
+    navigation: {SalesOrder: to_Items}
+  DeliveryToItems:
+    from: Delivery
+    to: DeliveryItem
+    cardinality: 1:N
+    constraint: {Delivery: Delivery}
+    navigation: {Delivery: to_Items}
+  JournalEntryToItems:
+    from: JournalEntry
+    to: JournalItem
+    cardinality: 1:N
+    constraint: {JournalEntry: JournalEntry}
+    navigation: {JournalEntry: to_Items}
+
+# Each function is one business step: it happens completely or not at all.
+functions:
+  DeliverOrder:
+    method: POST
+    returns: {entity: Delivery, set: DeliverySet, multiplicity: "1"}
+    parameters:
+      SalesOrder: {type: String(10), field: SALESORDER}
+  PostGoodsIssue:
+    method: POST
+    returns: {entity: Delivery, set: DeliverySet, multiplicity: "1"}
+    parameters:
+      Delivery: {type: String(10), field: DELIVERY}
+      # YYYYMMDD, today when left out
+      PostingDate: {type: String(8), field: POSTINGDATE, nullable: true}
+  BillDelivery:
+    method: POST
+    returns: {entity: Invoice, set: InvoiceSet, multiplicity: "1"}
+    parameters:
+      Delivery: {type: String(10), field: DELIVERY}
+      PostingDate: {type: String(8), field: POSTINGDATE, nullable: true}
+  ReceivePayment:
+    method: POST
+    returns: {entity: Invoice, set: InvoiceSet, multiplicity: "1"}
+    parameters:
+      Invoice: {type: String(10), field: INVOICE}
+      PostingDate: {type: String(8), field: POSTINGDATE, nullable: true}
+  # deletes every document and posts the opening balance again
+  StartOver:
+    method: POST
+    returns: {entity: Account, set: AccountSet, multiplicity: "N"}

@@ -10,6 +10,7 @@
     "setup": "node scripts/osd.mjs setup",
     "start": "node scripts/osd.mjs start",
     "unit": "node scripts/osd.mjs unit",
-    "test": "node --test scripts/*.test.mjs && node scripts/osd.mjs test"
+    "test": "node --test scripts/checks.test.mjs && node scripts/osd.mjs test && npm run test:service",
+    "test:service": "node --test scripts/service.test.mjs"
   }
 }
