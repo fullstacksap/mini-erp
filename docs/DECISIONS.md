@@ -134,3 +134,17 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** rely on it. open-steamgate handles one request at a time, so two people cannot take the last unit at once.
 - **Trade-off:** this is not enough on an SAP system, where requests run side by side. It would need lock objects or `SELECT ... FOR UPDATE` on stock, orders and deliveries before it could go there.
 - **To a client:** "This version is safe because it serves one request at a time. Before it serves a hundred users, locking is the first thing to add."
+
+## 20. The invoice keeps the promised price
+
+- **Options:** price the invoice from today's list, or from the order.
+- **Choice:** from the order, including its tax rate.
+- **Trade-off:** if the tax rate changes between order and invoice, somebody has to decide which one applies. Real tax rules can ask for the rate on the delivery date.
+- **To a client:** "What the customer agreed to is what the customer pays. A price change never reaches an order that is already in the house."
+
+## 21. A payment settles one invoice in full
+
+- **Options:** allow part payments and payments for several invoices, or keep it to one invoice, whole.
+- **Choice:** one, whole. The payment is a journal entry, and it marks the invoice item as settled instead of deleting it.
+- **Trade-off:** no part payments, discounts or overpayments. A different amount is refused rather than guessed at.
+- **To a client:** "Every payment points at the invoice it settled. You can always ask why a customer owes nothing."
