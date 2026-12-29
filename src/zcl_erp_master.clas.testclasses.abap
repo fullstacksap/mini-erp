@@ -3,6 +3,7 @@ CLASS ltcl_master DEFINITION FINAL FOR TESTING DURATION SHORT RISK LEVEL HARMLES
     METHODS seed_data_is_there FOR TESTING RAISING zcx_erp.
     METHODS every_event_has_an_account FOR TESTING RAISING zcx_erp.
     METHODS names_the_missing_customer FOR TESTING.
+    METHODS asks_for_a_customer FOR TESTING.
     METHODS names_the_missing_material FOR TESTING.
     METHODS names_the_missing_account FOR TESTING.
 ENDCLASS.
@@ -39,6 +40,16 @@ CLASS ltcl_master IMPLEMENTATION.
         cl_abap_unit_assert=>fail( 'customer C9 does not exist' ).
       CATCH zcx_erp INTO lx_erp.
         cl_abap_unit_assert=>assert_equals( act = lx_erp->get_text( ) exp = 'There is no customer "C9"' ).
+    ENDTRY.
+  ENDMETHOD.
+
+  METHOD asks_for_a_customer.
+    DATA lx_erp TYPE REF TO zcx_erp.
+    TRY.
+        zcl_erp_master=>customer( '' ).
+        cl_abap_unit_assert=>fail( 'nobody is not a customer' ).
+      CATCH zcx_erp INTO lx_erp.
+        cl_abap_unit_assert=>assert_equals( act = lx_erp->get_text( ) exp = 'Choose a customer' ).
     ENDTRY.
   ENDMETHOD.
 

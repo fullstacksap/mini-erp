@@ -91,7 +91,7 @@ CLASS ltcl_order IMPLEMENTATION.
     item( iv_matnr = 'AC-1000' iv_quantity = 1 ).
     lv_vbeln = zcl_erp_order=>create( is_header = ms_header it_items = mt_items ).
     ls_vbak = zcl_erp_order=>header( lv_vbeln ).
-    cl_abap_unit_assert=>assert_equals( act = ls_vbak-audat exp = sy-datum ).
+    cl_abap_unit_assert=>assert_equals( act = ls_vbak-audat exp = zcl_erp_master=>today( ) ).
   ENDMETHOD.
 
   METHOD refuses_unknown_customers.

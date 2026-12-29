@@ -128,7 +128,7 @@ CLASS zcl_erp_delivery IMPLEMENTATION.
     ls_likp-kunnr = ls_vbak-kunnr.
     ls_likp-lfdat = iv_date.
     IF ls_likp-lfdat IS INITIAL.
-      ls_likp-lfdat = sy-datum.
+      ls_likp-lfdat = zcl_erp_master=>today( ).
     ENDIF.
     ls_likp-wbstk = c_status-planned.
     zcl_erp_store=>insert_row( iv_table = 'ZLIKP' is_row = ls_likp ).
@@ -230,7 +230,7 @@ CLASS zcl_erp_delivery IMPLEMENTATION.
     ls_after-wbstk = c_status-issued.
     ls_after-wadat = iv_date.
     IF ls_after-wadat IS INITIAL.
-      ls_after-wadat = sy-datum.
+      ls_after-wadat = zcl_erp_master=>today( ).
     ENDIF.
     ls_after-mblnr = zcl_erp_number=>next( zcl_erp_number=>c_range-matdoc ).
 

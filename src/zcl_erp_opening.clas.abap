@@ -55,7 +55,7 @@ CLASS zcl_erp_opening IMPLEMENTATION.
 
     ls_movement-mblnr = zcl_erp_number=>next( zcl_erp_number=>c_range-matdoc ).
     ls_movement-bwart = zcl_erp_stock=>c_movement-opening.
-    ls_movement-budat = sy-datum.
+    ls_movement-budat = zcl_erp_master=>today( ).
     SELECT * FROM zopbal INTO TABLE lt_opening
       WHERE mandt = sy-mandt ORDER BY matnr.
     LOOP AT lt_opening INTO ls_opening.
@@ -69,7 +69,7 @@ CLASS zcl_erp_opening IMPLEMENTATION.
     ENDLOOP.
 
     ls_header-blart = zcl_erp_journal=>c_type-opening.
-    ls_header-budat = sy-datum.
+    ls_header-budat = zcl_erp_master=>today( ).
     ls_header-awtyp = 'MATDOC'.
     ls_header-awkey = ls_movement-mblnr.
     ls_header-bktxt = 'Opening balance'.
