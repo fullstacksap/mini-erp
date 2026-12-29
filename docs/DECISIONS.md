@@ -29,3 +29,38 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** `ZCL_ERP_MONEY` works on whole numbers. The runtime computes decimals in floating point, so 1.255 becomes 1.25 there and 1.26 on an SAP system.
 - **Trade-off:** every percentage has to go through one class.
 - **To a client:** "One rounding rule, in one place, with a test. A one-cent difference is how reconciliation problems start."
+
+## 5. Only fixed data is seeded from files
+
+- **Options:** seed everything from `data/`, or only what never changes.
+- **Choice:** customers, materials, accounts and number ranges come from files. The runtime deletes and reloads those tables at every start, so stock seeded that way would jump back to 10 while the sales and the ledger stayed. Opening stock is posted by ABAP instead, like any other document.
+- **Trade-off:** you cannot edit a customer in the app and keep the change. Master data maintenance would need its own tables first.
+- **To a client:** "Settings are deployed, transactions are posted. If a restart can change a balance, it was never a balance."
+
+## 6. Number ranges remember their level in the database
+
+- **Options:** use `CL_NUMBERRANGE_RUNTIME` alone, or keep the last number ourselves.
+- **Choice:** both. The class hands out numbers, and `ZNRLV` holds the last one used. The class counts in memory here and would hand out number 1 again after a restart.
+- **Trade-off:** the first number after a restart skips the used ones by drawing them again. That is instant for thousands of documents and would not suit millions.
+- **To a client:** "A gap in document numbers is harmless, and a number used twice is not. We prevent the second and accept the first."
+
+## 7. One door to the database
+
+- **Options:** let each class write its own tables, or send every write through one class.
+- **Choice:** `ZCL_ERP_STORE`. It raises on a failed write, never commits, and is the one place that can record what a step wrote.
+- **Trade-off:** table names are passed as text, so a typo is found by a test and not by the compiler.
+- **To a client:** "Every change to the books passes one checkpoint. That is what makes an audit trail complete rather than hopeful."
+
+## 8. Unit cost is calculated, not stored
+
+- **Options:** store a unit price beside quantity and value, or derive it.
+- **Choice:** derive it. Quantity and total value are stored, and the unit cost is one divided by the other: a moving average. When the last unit leaves, it takes all the value that remains.
+- **Trade-off:** no standard cost and no price differences yet.
+- **To a client:** "We keep two facts and calculate the third. Three stored numbers can contradict each other, two cannot."
+
+## 9. Quantities are whole units
+
+- **Options:** decimals with units of measure, or whole numbers.
+- **Choice:** whole numbers. HomeCrew sells air-cons, and half an air-con is a mistake.
+- **Trade-off:** selling copper pipe by the metre would need a new type in every item table.
+- **To a client:** "The system cannot record half an air-con. A rule the data type enforces needs no training."

@@ -1,0 +1,37 @@
+[
+ {
+  "MANDT": "123",
+  "OBJECT": "ORDER",
+  "FROMNUMBER": "1000001",
+  "TONUMBER": "1999999",
+  "TEXT": "Sales orders"
+ },
+ {
+  "MANDT": "123",
+  "OBJECT": "DELIVERY",
+  "FROMNUMBER": "2000001",
+  "TONUMBER": "2999999",
+  "TEXT": "Deliveries"
+ },
+ {
+  "MANDT": "123",
+  "OBJECT": "BILLING",
+  "FROMNUMBER": "3000001",
+  "TONUMBER": "3999999",
+  "TEXT": "Invoices"
+ },
+ {
+  "MANDT": "123",
+  "OBJECT": "MATDOC",
+  "FROMNUMBER": "4000001",
+  "TONUMBER": "4999999",
+  "TEXT": "Stock movements"
+ },
+ {
+  "MANDT": "123",
+  "OBJECT": "JOURNAL",
+  "FROMNUMBER": "5000001",
+  "TONUMBER": "5999999",
+  "TEXT": "Journal entries"
+ }
+]
