@@ -1,0 +1,14 @@
+[
+ {
+  "MANDT": "123",
+  "MATNR": "AC-1000",
+  "MAKTX": "Wall air-con 1.0 HP",
+  "MEINS": "EA"
+ },
+ {
+  "MANDT": "123",
+  "MATNR": "AC-2000",
+  "MAKTX": "Cassette air-con 2.5 HP",
+  "MEINS": "EA"
+ }
+]

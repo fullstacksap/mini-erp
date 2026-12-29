@@ -1,0 +1,51 @@
+[
+ {
+  "MANDT": "123",
+  "SAKNR": "100000",
+  "TXT50": "Bank",
+  "KTOKS": "A",
+  "MITKZ": ""
+ },
+ {
+  "MANDT": "123",
+  "SAKNR": "110000",
+  "TXT50": "Receivables",
+  "KTOKS": "A",
+  "MITKZ": "D"
+ },
+ {
+  "MANDT": "123",
+  "SAKNR": "120000",
+  "TXT50": "Inventory",
+  "KTOKS": "A",
+  "MITKZ": ""
+ },
+ {
+  "MANDT": "123",
+  "SAKNR": "220000",
+  "TXT50": "Tax payable",
+  "KTOKS": "L",
+  "MITKZ": ""
+ },
+ {
+  "MANDT": "123",
+  "SAKNR": "300000",
+  "TXT50": "Equity",
+  "KTOKS": "Q",
+  "MITKZ": ""
+ },
+ {
+  "MANDT": "123",
+  "SAKNR": "400000",
+  "TXT50": "Revenue",
+  "KTOKS": "R",
+  "MITKZ": ""
+ },
+ {
+  "MANDT": "123",
+  "SAKNR": "500000",
+  "TXT50": "Cost of goods sold",
+  "KTOKS": "X",
+  "MITKZ": ""
+ }
+]

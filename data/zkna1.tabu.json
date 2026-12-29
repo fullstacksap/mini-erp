@@ -1,0 +1,20 @@
+[
+ {
+  "MANDT": "123",
+  "KUNNR": "C1000",
+  "NAME1": "Kedai Kopi Seri Pagi",
+  "ORT01": "Petaling Jaya"
+ },
+ {
+  "MANDT": "123",
+  "KUNNR": "C1010",
+  "NAME1": "Klinik Mesra Damai",
+  "ORT01": "Shah Alam"
+ },
+ {
+  "MANDT": "123",
+  "KUNNR": "C1020",
+  "NAME1": "Studio Yoga Langit",
+  "ORT01": "Kuala Lumpur"
+ }
+]
