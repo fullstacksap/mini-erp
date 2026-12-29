@@ -169,3 +169,24 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** in memory, in `ZCL_ERP_QUERY`. Many columns are calculated and have no field in a table.
 - **Trade-off:** every read builds the whole list. That is fine for hundreds of documents and wrong for hundreds of thousands, where CDS views would do it in the database.
 - **To a client:** "It is fast at the size it is built for. We know which part to change first if you grow, and it is one class."
+
+## 25. Fiori apps are written by hand, one component behind five tiles
+
+- **Options:** Fiori Elements, which builds pages from annotations, or freestyle UI5.
+- **Choice:** freestyle. Creating an order with its items in one dialog, and one clear button for the next step, are the two things these apps are about. Fiori Elements for OData V2 makes both hard without drafts.
+- **Trade-off:** we maintain about 10 small views. Fiori Elements would give variants, export and column settings for free.
+- **To a client:** "Standard pages for standard lists, own pages where the work happens. Here the work is the screen."
+
+## 26. Screens show the refusal, they do not repeat the rule
+
+- **Options:** check input in the browser as well, or let the ERP answer.
+- **Choice:** the ERP answers, and the screen shows its sentence. "Save order" without a customer brings back "Choose a customer" from ABAP.
+- **Trade-off:** one round trip for each mistake.
+- **To a client:** "A rule that exists twice will one day exist in two versions. Ours exist once."
+
+## 27. The date comes from the server, in UTC
+
+- **Options:** the browser's date, the server's, or the company's time zone.
+- **Choice:** the server's. The runtime keeps its clock in UTC, so in Kuala Lumpur a posting before 8 in the morning carries yesterday's date.
+- **Trade-off:** that is wrong for a real company in Malaysia. It needs a company time zone, which M1 does not have.
+- **To a client:** "The posting date decides which month a sale belongs to. Before go-live we set your time zone, not the server's."

@@ -20,6 +20,10 @@ CLASS zcl_erp_master DEFINITION PUBLIC FINAL CREATE PRIVATE.
       IMPORTING iv_event        TYPE zt030-ktosl
       RETURNING VALUE(rv_saknr) TYPE zska1-saknr
       RAISING   zcx_erp.
+    "! Today, asked anew each time. A server that runs past midnight would
+    "! otherwise go on posting to the day it was started.
+    CLASS-METHODS today
+      RETURNING VALUE(rv_date) TYPE d.
     CLASS-METHODS currency
       RETURNING VALUE(rv_waers) TYPE zt001-waers
       RAISING   zcx_erp.
@@ -29,6 +33,12 @@ CLASS zcl_erp_master IMPLEMENTATION.
   METHOD customer.
     DATA lv_kunnr TYPE zkna1-kunnr.
 
+    IF iv_kunnr IS INITIAL.
+      RAISE EXCEPTION TYPE zcx_erp
+        EXPORTING
+          iv_code = 'NO_CUSTOMER'
+          iv_text = 'Choose a customer'.
+    ENDIF.
     lv_kunnr = iv_kunnr.
     SELECT SINGLE * FROM zkna1 INTO rs_kna1
       WHERE mandt = sy-mandt AND kunnr = lv_kunnr.
@@ -43,6 +53,12 @@ CLASS zcl_erp_master IMPLEMENTATION.
   METHOD material.
     DATA lv_matnr TYPE zmara-matnr.
 
+    IF iv_matnr IS INITIAL.
+      RAISE EXCEPTION TYPE zcx_erp
+        EXPORTING
+          iv_code = 'NO_MATERIAL'
+          iv_text = 'Choose a material'.
+    ENDIF.
     lv_matnr = iv_matnr.
     SELECT SINGLE * FROM zmara INTO rs_mara
       WHERE mandt = sy-mandt AND matnr = lv_matnr.
@@ -87,5 +103,10 @@ CLASS zcl_erp_master IMPLEMENTATION.
           iv_code = 'NO_COMPANY'
           iv_text = 'The company is not set up'.
     ENDIF.
+  ENDMETHOD.
+
+  METHOD today.
+    GET TIME.
+    rv_date = sy-datum.
   ENDMETHOD.
 ENDCLASS.

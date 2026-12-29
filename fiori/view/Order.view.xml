@@ -1,0 +1,84 @@
+<mvc:View controllerName="fullstacksap.minierp.controller.Order" displayBlock="true" height="100%"
+  xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <f:DynamicPage fitContent="false" toggleHeaderOnTitleClick="false">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="Sales order {SalesOrder}"/></f:heading>
+        <f:actions>
+          <Button text="Plan delivery" type="Emphasized" press=".onDeliver" visible="{parts: ['NextStep', {value: 'DELIVER'}], formatter: '.is'}"/>
+        </f:actions>
+        <f:navigationActions><Button type="Transparent" icon="sap-icon://nav-back" tooltip="Back to the list" press=".onBack"/></f:navigationActions>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:header>
+      <f:DynamicPageHeader>
+        <FlexBox wrap="Wrap">
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Customer"/><Text text="{CustomerName}"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Ordered on"/><Text text="{path: 'OrderDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium', UTC: true}}"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Net"/><ObjectNumber number="{parts: ['NetAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Tax"/><ObjectNumber number="{parts: ['TaxAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Total"/><ObjectNumber number="{parts: ['GrossAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="true"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Next step"/><ObjectStatus text="{NextStepText}" state="{path: 'NextStep', formatter: '.stateOf'}"/></VBox>
+        </FlexBox>
+      </f:DynamicPageHeader>
+    </f:header>
+    <f:content>
+      <VBox>
+        <Table noDataText="No items" items="{to_Items}">
+          <headerToolbar><Toolbar><Title text="Items" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Material"/></Column>
+            <Column hAlign="End"><Text text="Quantity"/></Column>
+            <Column hAlign="End" demandPopin="true" minScreenWidth="Tablet"><Text text="Not delivered yet"/></Column>
+            <Column hAlign="End" demandPopin="true" minScreenWidth="Tablet"><Text text="Price"/></Column>
+            <Column hAlign="End"><Text text="Net"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <ObjectIdentifier title="{Description}" text="{Material}"/>
+              <ObjectNumber number="{Quantity}" unit="{Unit}" emphasized="false"/>
+              <Text text="{OpenQuantity}"/>
+              <ObjectNumber number="{parts: ['NetPrice', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/>
+              <ObjectNumber number="{parts: ['NetAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+        <Table id="deliveries" noDataText="Nothing planned yet. The goods are still for everybody." items="{/DeliverySet}" class="sapUiMediumMarginTop">
+          <headerToolbar><Toolbar><Title text="Deliveries" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Delivery"/></Column>
+            <Column hAlign="End"><Text text="Units"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Goods left on"/></Column>
+            <Column><Text text="Next step"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Navigation" press=".onRow" data:route="delivery" data:id="{Delivery}">
+              <ObjectIdentifier title="{Delivery}"/>
+              <Text text="{Quantity}"/>
+              <Text text="{path: 'GoodsIssueDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium', UTC: true}}"/>
+              <ObjectStatus text="{NextStepText}" state="{path: 'NextStep', formatter: '.stateOf'}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+        <Table id="invoices" noDataText="Not billed yet." items="{/InvoiceSet}" class="sapUiMediumMarginTop">
+          <headerToolbar><Toolbar><Title text="Invoices" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Invoice"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Billed on"/></Column>
+            <Column hAlign="End"><Text text="Total"/></Column>
+            <Column><Text text="Next step"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Navigation" press=".onRow" data:route="invoice" data:id="{Invoice}">
+              <ObjectIdentifier title="{Invoice}"/>
+              <Text text="{path: 'InvoiceDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium', UTC: true}}"/>
+              <ObjectNumber number="{parts: ['GrossAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/>
+              <ObjectStatus text="{NextStepText}" state="{path: 'NextStep', formatter: '.stateOf'}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

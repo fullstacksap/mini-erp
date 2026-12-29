@@ -4,5 +4,86 @@
   "package": "$MINI_ERP",
   "order": 100,
   "osd": ">=0.7.3140",
-  "abap": ["src"]
+  "abap": [
+    "src"
+  ],
+  "bsp": {
+    "ZERP_FIORI": "fiori"
+  },
+  "intents": {
+    "ErpSalesOrder-manage": {
+      "app": "ZERP_FIORI",
+      "component": "fullstacksap.minierp",
+      "title": "Sales orders"
+    },
+    "ErpDelivery-manage": {
+      "app": "ZERP_FIORI",
+      "component": "fullstacksap.minierp",
+      "title": "Deliveries"
+    },
+    "ErpInvoice-manage": {
+      "app": "ZERP_FIORI",
+      "component": "fullstacksap.minierp",
+      "title": "Invoices"
+    },
+    "ErpPayment-manage": {
+      "app": "ZERP_FIORI",
+      "component": "fullstacksap.minierp",
+      "title": "Incoming payments"
+    },
+    "ErpTrialBalance-display": {
+      "app": "ZERP_FIORI",
+      "component": "fullstacksap.minierp",
+      "title": "Trial balance"
+    }
+  },
+  "tiles": [
+    {
+      "id": "mini-erp-orders",
+      "type": "dynamic",
+      "title": "Sales orders",
+      "subtitle": "Sell",
+      "icon": "sap-icon://sales-order",
+      "numberUnit": "not complete",
+      "serviceUrl": "/sap/opu/odata/sap/ZERP_SRV/SalesOrderSet/$count?$filter=NextStep%20ne%20'DONE'",
+      "url": "/app/flp.html#ErpSalesOrder-manage"
+    },
+    {
+      "id": "mini-erp-deliveries",
+      "type": "dynamic",
+      "title": "Deliveries",
+      "subtitle": "Send the goods",
+      "icon": "sap-icon://shipping-status",
+      "numberUnit": "to ship",
+      "serviceUrl": "/sap/opu/odata/sap/ZERP_SRV/DeliverySet/$count?$filter=NextStep%20eq%20'SHIP'",
+      "url": "/app/flp.html#ErpDelivery-manage"
+    },
+    {
+      "id": "mini-erp-invoices",
+      "type": "dynamic",
+      "title": "Invoices",
+      "subtitle": "Bill what has left",
+      "icon": "sap-icon://receipt",
+      "numberUnit": "to bill",
+      "serviceUrl": "/sap/opu/odata/sap/ZERP_SRV/DeliverySet/$count?$filter=NextStep%20eq%20'BILL'",
+      "url": "/app/flp.html#ErpInvoice-manage"
+    },
+    {
+      "id": "mini-erp-payments",
+      "type": "dynamic",
+      "title": "Incoming payments",
+      "subtitle": "Collect the money",
+      "icon": "sap-icon://money-bills",
+      "numberUnit": "to collect",
+      "serviceUrl": "/sap/opu/odata/sap/ZERP_SRV/InvoiceSet/$count?$filter=NextStep%20eq%20'COLLECT'",
+      "url": "/app/flp.html#ErpPayment-manage"
+    },
+    {
+      "id": "mini-erp-ledger",
+      "title": "Trial balance",
+      "subtitle": "Where the money is",
+      "icon": "sap-icon://compare",
+      "url": "/app/flp.html#ErpTrialBalance-display"
+    }
+  ]
 }

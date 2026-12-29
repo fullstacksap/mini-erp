@@ -1,0 +1,46 @@
+<mvc:View controllerName="fullstacksap.minierp.controller.Account" displayBlock="true" height="100%"
+  xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <f:DynamicPage fitContent="false" toggleHeaderOnTitleClick="false">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="{Name}"/></f:heading>
+        <f:actions>
+        </f:actions>
+        <f:navigationActions><Button type="Transparent" icon="sap-icon://nav-back" tooltip="Back to the list" press=".onBack"/></f:navigationActions>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:header>
+      <f:DynamicPageHeader>
+        <FlexBox wrap="Wrap">
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Account"/><Text text="{Account}"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Debit balance"/><ObjectNumber number="{parts: ['Debit', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="true"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Credit balance"/><ObjectNumber number="{parts: ['Credit', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="true"/></VBox>
+        </FlexBox>
+      </f:DynamicPageHeader>
+    </f:header>
+    <f:content>
+      <VBox>
+        <Table id="entries" noDataText="Nothing has been posted here." items="{/JournalItemSet}">
+          <headerToolbar><Toolbar><Title text="Every entry on this account" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Journal entry"/></Column>
+            <Column hAlign="End"><Text text="Debit"/></Column>
+            <Column hAlign="End"><Text text="Credit"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Customer"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Settled by"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <ObjectIdentifier title="{JournalEntry}"/>
+              <Text text="{parts: ['Debit', 'Currency'], formatter: '.amountOrNothing'}"/>
+              <Text text="{parts: ['Credit', 'Currency'], formatter: '.amountOrNothing'}"/>
+              <Text text="{Customer}"/>
+              <Text text="{ClearedBy}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

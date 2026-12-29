@@ -46,7 +46,7 @@ CLASS zcl_erp_payment IMPLEMENTATION.
     ls_header-blart = zcl_erp_journal=>c_type-payment.
     ls_header-budat = iv_date.
     IF ls_header-budat IS INITIAL.
-      ls_header-budat = sy-datum.
+      ls_header-budat = zcl_erp_master=>today( ).
     ENDIF.
     ls_header-awtyp = 'PAYMENT'.
     ls_header-awkey = iv_invoice.

@@ -232,7 +232,7 @@ CLASS zcl_erp_view IMPLEMENTATION.
       ls_material-currency = zcl_erp_master=>currency( ).
       ls_price = zcl_erp_pricing=>price( iv_matnr    = ls_mara-matnr
                                          iv_quantity = 1
-                                         iv_date     = sy-datum ).
+                                         iv_date     = zcl_erp_master=>today( ) ).
       ls_material-price = ls_price-netpr.
       APPEND ls_material TO rt_materials.
     ENDLOOP.

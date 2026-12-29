@@ -1,0 +1,35 @@
+<mvc:View controllerName="fullstacksap.minierp.controller.Deliveries" displayBlock="true" height="100%"
+  xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <f:DynamicPage fitContent="true">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="Deliveries"/></f:heading>
+        <f:expandedContent><Text text="A planned delivery sets goods aside. When they leave, stock goes down and their cost is booked."/></f:expandedContent>
+        <f:snappedContent><Text text="A planned delivery sets goods aside. When they leave, stock goes down and their cost is booked."/></f:snappedContent>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:content>
+      <Table id="list" growing="true" growingThreshold="30" noDataText="No deliveries yet. Open a sales order and plan one." items="{/DeliverySet}">
+        <columns>
+          <Column><Text text="Delivery"/></Column>
+          <Column><Text text="Customer"/></Column>
+          <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Sales order"/></Column>
+          <Column hAlign="End" demandPopin="true" minScreenWidth="Tablet"><Text text="Units"/></Column>
+          <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Goods left on"/></Column>
+          <Column><Text text="Next step"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation" press=".onRow" data:route="delivery" data:id="{Delivery}">
+            <ObjectIdentifier title="{Delivery}"/>
+            <Text text="{CustomerName}"/>
+            <Text text="{SalesOrder}"/>
+            <Text text="{Quantity}"/>
+            <Text text="{path: 'GoodsIssueDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium', UTC: true}}"/>
+            <ObjectStatus text="{NextStepText}" state="{path: 'NextStep', formatter: '.stateOf'}"/>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

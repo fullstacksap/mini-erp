@@ -46,7 +46,7 @@ CLASS zcl_erp_billing IMPLEMENTATION.
     ls_vbrk-waers = zcl_erp_master=>currency( ).
     ls_vbrk-fkdat = iv_date.
     IF ls_vbrk-fkdat IS INITIAL.
-      ls_vbrk-fkdat = sy-datum.
+      ls_vbrk-fkdat = zcl_erp_master=>today( ).
     ENDIF.
     lt_vbrp = price_items( ls_likp ).
     LOOP AT lt_vbrp INTO ls_vbrp.

@@ -10,7 +10,8 @@
     "setup": "node scripts/osd.mjs setup",
     "start": "node scripts/osd.mjs start",
     "unit": "node scripts/osd.mjs unit",
-    "test": "node --test scripts/checks.test.mjs && node scripts/osd.mjs test && npm run test:service",
-    "test:service": "node --test scripts/service.test.mjs"
+    "test": "node --test scripts/checks.test.mjs && node scripts/osd.mjs test && npm run test:service && npm run test:fiori",
+    "test:service": "node --test scripts/service.test.mjs",
+    "test:fiori": "node --test scripts/fiori.test.mjs"
   }
 }

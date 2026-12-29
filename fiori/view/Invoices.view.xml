@@ -1,0 +1,54 @@
+<mvc:View controllerName="fullstacksap.minierp.controller.Invoices" displayBlock="true" height="100%"
+  xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <f:DynamicPage fitContent="false">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="Invoices"/></f:heading>
+        <f:expandedContent><Text text="Billing is where revenue appears. Only goods that have left can be billed, and only once."/></f:expandedContent>
+        <f:snappedContent><Text text="Only goods that have left can be billed, and only once."/></f:snappedContent>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:content>
+      <VBox>
+        <Table id="billable" noDataText="Nothing to bill. Post a goods issue first."
+          items="{path: '/DeliverySet', filters: [{path: 'NextStep', operator: 'EQ', value1: 'BILL'}]}">
+          <headerToolbar><Toolbar><Title text="Waiting to be billed" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Delivery"/></Column>
+            <Column><Text text="Customer"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Goods left on"/></Column>
+            <Column hAlign="End"/>
+          </columns>
+          <items>
+            <ColumnListItem vAlign="Middle">
+              <ObjectIdentifier title="{Delivery}"/>
+              <Text text="{CustomerName}"/>
+              <Text text="{path: 'GoodsIssueDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium', UTC: true}}"/>
+              <Button text="Create invoice" press=".onBill"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+        <Table id="list" growing="true" growingThreshold="30" noDataText="No invoices yet." items="{/InvoiceSet}" class="sapUiMediumMarginTop">
+          <headerToolbar><Toolbar><Title text="All invoices" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Invoice"/></Column>
+            <Column><Text text="Customer"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Billed on"/></Column>
+            <Column hAlign="End" demandPopin="true" minScreenWidth="Tablet"><Text text="Total"/></Column>
+            <Column><Text text="Next step"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Navigation" press=".onRow" data:route="invoice" data:id="{Invoice}">
+              <ObjectIdentifier title="{Invoice}"/>
+              <Text text="{CustomerName}"/>
+              <Text text="{path: 'InvoiceDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium', UTC: true}}"/>
+              <ObjectNumber number="{parts: ['GrossAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/>
+              <ObjectStatus text="{NextStepText}" state="{path: 'NextStep', formatter: '.stateOf'}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

@@ -44,7 +44,7 @@ CLASS zcl_erp_order IMPLEMENTATION.
     ls_vbak-kunnr = is_header-kunnr.
     ls_vbak-audat = is_header-audat.
     IF ls_vbak-audat IS INITIAL.
-      ls_vbak-audat = sy-datum.
+      ls_vbak-audat = zcl_erp_master=>today( ).
     ENDIF.
     ls_vbak-waers = zcl_erp_master=>currency( ).
     zcl_erp_master=>customer( ls_vbak-kunnr ).

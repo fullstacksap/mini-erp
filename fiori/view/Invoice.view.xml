@@ -1,0 +1,67 @@
+<mvc:View controllerName="fullstacksap.minierp.controller.Invoice" displayBlock="true" height="100%"
+  xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+  xmlns:data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <f:DynamicPage fitContent="false" toggleHeaderOnTitleClick="false">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="Invoice {Invoice}"/></f:heading>
+        <f:actions>
+          <Button text="Record payment" type="Emphasized" press=".onCollect" visible="{parts: ['NextStep', {value: 'COLLECT'}], formatter: '.is'}"/>
+        </f:actions>
+        <f:navigationActions><Button type="Transparent" icon="sap-icon://nav-back" tooltip="Back to the list" press=".onBack"/></f:navigationActions>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:header>
+      <f:DynamicPageHeader>
+        <FlexBox wrap="Wrap">
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Customer"/><Text text="{CustomerName}"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Sales order"/><Link text="{SalesOrder}" press=".onLink" data:route="order" data:id="{SalesOrder}"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Delivery"/><Link text="{Delivery}" press=".onLink" data:route="delivery" data:id="{Delivery}"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Net"/><ObjectNumber number="{parts: ['NetAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Tax"/><ObjectNumber number="{parts: ['TaxAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="false"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Total"/><ObjectNumber number="{parts: ['GrossAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="true"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Still open"/><ObjectNumber number="{parts: ['OpenAmount', 'Currency'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}" unit="{Currency}" emphasized="true"/></VBox>
+          <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom"><Label text="Next step"/><ObjectStatus text="{NextStepText}" state="{path: 'NextStep', formatter: '.stateOf'}"/></VBox>
+        </FlexBox>
+      </f:DynamicPageHeader>
+    </f:header>
+    <f:content>
+      <VBox>
+        <Table id="posting" noDataText="No entry" items="{/JournalItemSet}">
+          <headerToolbar><Toolbar><Title text="What the invoice posted" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Account"/></Column>
+            <Column hAlign="End"><Text text="Debit"/></Column>
+            <Column hAlign="End"><Text text="Credit"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Settled by"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <ObjectIdentifier title="{AccountName}" text="{Account}"/>
+              <Text text="{parts: ['Debit', 'Currency'], formatter: '.amountOrNothing'}"/>
+              <Text text="{parts: ['Credit', 'Currency'], formatter: '.amountOrNothing'}"/>
+              <Text text="{ClearedBy}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+        <Table id="payment" noDataText="Not paid yet." items="{/JournalItemSet}" class="sapUiMediumMarginTop">
+          <headerToolbar><Toolbar><Title text="What the payment posted" level="H2"/></Toolbar></headerToolbar>
+          <columns>
+            <Column><Text text="Account"/></Column>
+            <Column hAlign="End"><Text text="Debit"/></Column>
+            <Column hAlign="End"><Text text="Credit"/></Column>
+            <Column demandPopin="true" minScreenWidth="Tablet"><Text text="Settled by"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <ObjectIdentifier title="{AccountName}" text="{Account}"/>
+              <Text text="{parts: ['Debit', 'Currency'], formatter: '.amountOrNothing'}"/>
+              <Text text="{parts: ['Credit', 'Currency'], formatter: '.amountOrNothing'}"/>
+              <Text text="{ClearedBy}"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>
