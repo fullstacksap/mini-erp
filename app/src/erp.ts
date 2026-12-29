@@ -32,6 +32,7 @@ export interface Account { Account: string; Name: string; Debit: string; Credit:
 export interface Customer { Customer: string; Name: string; City: string }
 export interface Material { Material: string; Description: string; Stock: number; Available: number; Price: string }
 export interface Order { SalesOrder: string; NextStep: string; NextStepText: string }
+export interface OrderItem { SalesOrder: string; Material: string; Description: string; OpenQuantity: number }
 export interface Delivery { Delivery: string; SalesOrder: string; NextStep: string }
 export interface Invoice { Invoice: string; SalesOrder: string; NextStep: string }
 
@@ -65,11 +66,12 @@ const read = <T,>(set: string) => send<T[]>("GET", set);
 export async function everything() {
   // the first read posts the opening balance of a new database, so it goes alone
   const accounts = await read<Account>("AccountSet");
-  const [steps, changes, customers, materials, orders, deliveries, invoices] = await Promise.all([
+  const [steps, changes, customers, materials, orders, items, deliveries, invoices] = await Promise.all([
     read<Step>("StepSet"), read<Change>("StepChangeSet"), read<Customer>("CustomerSet"),
-    read<Material>("MaterialSet"), read<Order>("SalesOrderSet"), read<Delivery>("DeliverySet"),
+    read<Material>("MaterialSet"), read<Order>("SalesOrderSet"),
+    read<OrderItem>("SalesOrderItemSet"), read<Delivery>("DeliverySet"),
     read<Invoice>("InvoiceSet")]);
-  return {accounts, steps, changes, customers, materials, orders, deliveries, invoices};
+  return {accounts, steps, changes, customers, materials, orders, items, deliveries, invoices};
 }
 
 export type Everything = Awaited<ReturnType<typeof everything>>;
@@ -82,7 +84,9 @@ function call(name: string, parameters: Record<string, string>) {
 export const erp = {
   order: (customer: string, material: string, quantity: number) =>
     send("POST", "SalesOrderSet", {Customer: customer, to_Items: [{Material: material, Quantity: quantity}]}),
-  deliver: (order: string) => call("DeliverOrder", {SalesOrder: order}),
+  /** partial: what is in stock, when that is less than was ordered */
+  deliver: (order: string, partial = false) =>
+    call("DeliverOrder", {SalesOrder: order, ...(partial ? {Partial: "X"} : {})}),
   ship: (delivery: string, date?: string) =>
     call("PostGoodsIssue", {Delivery: delivery, ...(date ? {PostingDate: date} : {})}),
   bill: (delivery: string) => call("BillDelivery", {Delivery: delivery}),

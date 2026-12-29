@@ -22,7 +22,7 @@ export function storyOf(step: Step, rows: Row[]): Story {
     case "OPENING":
       return {
         title: "The shelf is full",
-        text: `The owners put in ${some(units("ZMSEG", "MENGE"))}. The left column shows what the company has. The right column shows where it came from.`,
+        text: `The owners put in ${some(units("ZMSEG", "MENGE"))}. The right column shows where the money came from, the left one what became of it.`,
         ledger: `Both sides start at ${amount("ZBSEG", "DMBTR")}.`
       };
     case "ORDER":

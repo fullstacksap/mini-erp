@@ -18,6 +18,9 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<{refused: boolean; text: string}>();
   const [selling, setSelling] = useState(false);
+  /** an order picked by hand; otherwise it is the one of the latest step */
+  const [picked, setPicked] = useState<string>();
+  const current = useRef<HTMLLIElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   /** shows a step: first the company before it, then what it did */
@@ -57,6 +60,10 @@ export function App() {
     return {highest, most};
   }, [rows]);
 
+  useEffect(() => {
+    current.current?.scrollIntoView({block: "nearest", inline: "center"});
+  }, [chosen, data]);
+
   const run = useCallback(async (action: () => Promise<unknown>) => {
     const stepsBefore = data?.steps.length ?? 0;
     setBusy(true);
@@ -65,6 +72,7 @@ export function App() {
       await action();
       const fresh = await load();
       setSelling(false);
+      setPicked(undefined);
       play(fresh.steps.length - 1);
     } catch (error) {
       if (error instanceof Refusal) {
@@ -93,7 +101,9 @@ export function App() {
   const world = happened ? worldAfter(rows, chosen + 1) : before;
   const story = storyOf(step, rows[chosen]);
   const names = new Map(data.accounts.map((account) => [account.Account, account.Name]));
-  const {next, cheat} = actionsOf(data, latest.SalesOrder);
+  const order = picked ?? latest.SalesOrder;
+  const {next, cheat, stuck} = actionsOf(data, order);
+  const others = data.orders.filter((o) => o.SalesOrder !== order && o.NextStep !== "DONE");
   const offerSale = selling || !next;
   const trial = (side: "Debit" | "Credit") => data.accounts.reduce((sum, account) => sum + sen(account[side]), 0);
   const drawn = worldAfter(rows, rows.length);
@@ -114,7 +124,7 @@ export function App() {
 
       <ol className="line" aria-label="Steps so far">
         {data.steps.map((s, i) => (
-          <li key={s.Step}>
+          <li key={s.Step} ref={i === chosen ? current : undefined}>
             <button aria-current={i === chosen ? "step" : undefined} title={s.Text} onClick={() => play(i)}>
               <i>{i}</i>{STATION[s.StepType]}</button>
           </li>
@@ -130,19 +140,24 @@ export function App() {
         </div>
         <div className="next">
           {chosen !== last && <button className="quiet" onClick={() => play(last)}>Back to the latest step</button>}
+          {chosen === last && stuck && <p className="stuck">{stuck}</p>}
           {chosen === last && offerSale && <Sell data={data} busy={busy} run={run}/>}
           {chosen === last && next && !selling && <button className="go" disabled={busy} onClick={() => run(next.run)}>{next.label}</button>}
           {chosen === last && next && <button className="quiet" onClick={() => setSelling(!selling)}>
             {selling ? "Go on with this order" : "Take another order"}</button>}
           {chosen === last && cheat && !selling && <button className="cheat" disabled={busy} onClick={() => run(cheat.run)}>
             Try to cheat: {cheat.label.toLowerCase()}</button>}
+          {chosen === last && others.length > 0 && <p className="others">Also open:
+            {others.slice(0, 5).map((o) => <button className="quiet" key={o.SalesOrder}
+              onClick={() => { setPicked(o.SalesOrder); setSelling(false); setProblem(undefined); }}>
+              {o.SalesOrder}, {o.NextStepText.toLowerCase()}</button>)}</p>}
           {problem && <p role="alert" className={problem.refused ? "refused" : "broken"}>
             {problem.refused && <b>Refused</b>}{problem.text}</p>}
         </div>
       </div>
 
       <div className="picture">
-        <Papers world={world} order={step.SalesOrder} step={happened ? chosen : -1}/>
+        <Papers world={world} order={chosen === last ? order : step.SalesOrder} step={happened ? chosen : -1}/>
         <Shelf world={world} most={frame.most} materials={data.materials}/>
         <Level world={world} before={before} scale={frame.highest} names={names}/>
       </div>

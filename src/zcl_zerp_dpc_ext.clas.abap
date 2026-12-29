@@ -237,7 +237,9 @@ CLASS zcl_zerp_dpc_ext IMPLEMENTATION.
         CASE iv_action_name.
           WHEN 'DeliverOrder'.
             lv_id = parameter( it_parameter = it_parameter iv_name = `SalesOrder` ).
-            lv_id = zcl_erp_process=>plan_delivery( lv_id ).
+            lv_id = zcl_erp_process=>plan_delivery(
+              iv_order   = lv_id
+              iv_partial = boolc( parameter( it_parameter = it_parameter iv_name = `Partial` ) = `X` ) ).
             er_data = row_by_id( iv_set = `DeliverySet` iv_key = `Delivery` iv_id = lv_id ).
           WHEN 'PostGoodsIssue'.
             lv_id = parameter( it_parameter = it_parameter iv_name = `Delivery` ).

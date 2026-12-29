@@ -461,7 +461,7 @@
   "FIELDNAME": "",
   "KEYFLAG": "",
   "TEXT": "Journal entry, items",
-  "SAPNAME": "BSEG"
+  "SAPNAME": "BSEG (S/4HANA: also ACDOCA)"
  },
  {
   "MANDT": "123",
@@ -533,7 +533,7 @@
   "FIELDNAME": "",
   "KEYFLAG": "",
   "TEXT": "Stock movement",
-  "SAPNAME": "MSEG"
+  "SAPNAME": "MSEG (S/4HANA: MATDOC)"
  },
  {
   "MANDT": "123",
@@ -629,7 +629,7 @@
   "FIELDNAME": "",
   "KEYFLAG": "",
   "TEXT": "Stock, units on the shelf",
-  "SAPNAME": "MARD"
+  "SAPNAME": "MARD (S/4HANA: from MATDOC)"
  },
  {
   "MANDT": "123",

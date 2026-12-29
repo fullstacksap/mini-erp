@@ -18,11 +18,13 @@ CLASS zcl_erp_delivery DEFINITION PUBLIC FINAL CREATE PRIVATE.
     TYPES ty_items TYPE STANDARD TABLE OF ty_item WITH DEFAULT KEY.
     TYPES ty_lips TYPE STANDARD TABLE OF zlips WITH DEFAULT KEY.
 
-    "! Without items the delivery takes everything the order still waits for.
+    "! Without items the delivery takes everything the order still waits for,
+    "! or with iv_partial as much of it as is in stock.
     CLASS-METHODS create
       IMPORTING iv_order        TYPE zlikp-vgbel
                 iv_date         TYPE zlikp-lfdat OPTIONAL
                 it_items        TYPE ty_items OPTIONAL
+                iv_partial      TYPE abap_bool OPTIONAL
       RETURNING VALUE(rv_vbeln) TYPE zlikp-vbeln
       RAISING   zcx_erp.
     CLASS-METHODS post_goods_issue
@@ -51,6 +53,12 @@ CLASS zcl_erp_delivery DEFINITION PUBLIC FINAL CREATE PRIVATE.
     CLASS-METHODS everything_open
       IMPORTING it_vbap         TYPE zcl_erp_order=>ty_vbap
       RETURNING VALUE(rt_items) TYPE ty_items.
+    "! Cuts the items to what is available. If that is nothing, they stay as
+    "! they are, and the check that follows says what is missing.
+    CLASS-METHODS cut_to_stock
+      IMPORTING it_vbap         TYPE zcl_erp_order=>ty_vbap
+                it_items        TYPE ty_items
+      RETURNING VALUE(rt_items) TYPE ty_items.
     CLASS-METHODS check_available
       IMPORTING it_lips TYPE ty_lips
       RAISING   zcx_erp.
@@ -74,6 +82,9 @@ CLASS zcl_erp_delivery IMPLEMENTATION.
     lt_items = it_items.
     IF lt_items IS INITIAL.
       lt_items = everything_open( lt_vbap ).
+      IF iv_partial = abap_true.
+        lt_items = cut_to_stock( it_vbap = lt_vbap it_items = lt_items ).
+      ENDIF.
     ENDIF.
     IF lt_items IS INITIAL.
       RAISE EXCEPTION TYPE zcx_erp
@@ -149,6 +160,38 @@ CLASS zcl_erp_delivery IMPLEMENTATION.
         APPEND ls_item TO rt_items.
       ENDIF.
     ENDLOOP.
+  ENDMETHOD.
+
+  METHOD cut_to_stock.
+    TYPES: BEGIN OF ty_left,
+             matnr TYPE zlips-matnr,
+             left  TYPE i,
+           END OF ty_left.
+    DATA lt_left TYPE STANDARD TABLE OF ty_left WITH DEFAULT KEY.
+    DATA ls_left TYPE ty_left.
+    DATA ls_item TYPE ty_item.
+    DATA ls_vbap TYPE zvbap.
+    FIELD-SYMBOLS <ls_left> TYPE ty_left.
+
+    LOOP AT it_items INTO ls_item.
+      READ TABLE it_vbap INTO ls_vbap WITH KEY posnr = ls_item-vgpos.
+      READ TABLE lt_left ASSIGNING <ls_left> WITH KEY matnr = ls_vbap-matnr.
+      IF sy-subrc <> 0.
+        ls_left-matnr = ls_vbap-matnr.
+        ls_left-left = available( ls_vbap-matnr ).
+        APPEND ls_left TO lt_left ASSIGNING <ls_left>.
+      ENDIF.
+      IF ls_item-lfimg > <ls_left>-left.
+        ls_item-lfimg = <ls_left>-left.
+      ENDIF.
+      <ls_left>-left = <ls_left>-left - ls_item-lfimg.
+      IF ls_item-lfimg > 0.
+        APPEND ls_item TO rt_items.
+      ENDIF.
+    ENDLOOP.
+    IF rt_items IS INITIAL.
+      rt_items = it_items.
+    ENDIF.
   ENDMETHOD.
 
   METHOD open_quantity.

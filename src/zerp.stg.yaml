@@ -230,6 +230,8 @@ functions:
     returns: {entity: Delivery, set: DeliverySet, multiplicity: "1"}
     parameters:
       SalesOrder: {type: String(10), field: SALESORDER}
+      # X delivers what is in stock when that is less than was ordered
+      Partial: {type: String(1), field: PARTIAL, nullable: true}
   PostGoodsIssue:
     method: POST
     returns: {entity: Delivery, set: DeliverySet, multiplicity: "1"}

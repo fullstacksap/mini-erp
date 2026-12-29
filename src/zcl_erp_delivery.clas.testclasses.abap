@@ -12,6 +12,8 @@ CLASS ltcl_delivery DEFINITION FINAL FOR TESTING DURATION SHORT RISK LEVEL HARML
     METHODS a_plan_sets_units_aside FOR TESTING RAISING zcx_erp.
     METHODS goods_issue_moves_both FOR TESTING RAISING zcx_erp.
     METHODS an_order_in_two_parts FOR TESTING RAISING zcx_erp.
+    METHODS a_part_takes_what_is_there FOR TESTING RAISING zcx_erp.
+    METHODS no_part_of_an_empty_shelf FOR TESTING RAISING zcx_erp.
     METHODS refuses_more_than_the_stock FOR TESTING RAISING zcx_erp.
     METHODS refuses_units_set_aside FOR TESTING RAISING zcx_erp.
     METHODS refuses_more_than_ordered FOR TESTING RAISING zcx_erp.
@@ -87,6 +89,37 @@ CLASS ltcl_delivery IMPLEMENTATION.
     lt_lips = zcl_erp_delivery=>items( zcl_erp_delivery=>create( lv_order ) ).
     READ TABLE lt_lips INTO ls_lips INDEX 1.
     cl_abap_unit_assert=>assert_equals( act = ls_lips-lfimg exp = 3 ).
+  ENDMETHOD.
+
+  METHOD a_part_takes_what_is_there.
+    DATA lv_order TYPE zvbak-vbeln.
+    DATA lt_lips  TYPE zcl_erp_delivery=>ty_lips.
+    DATA ls_lips  TYPE zlips.
+    DATA lt_vbap  TYPE zcl_erp_order=>ty_vbap.
+    DATA ls_vbap  TYPE zvbap.
+
+    lv_order = order( 12 ).
+    lt_lips = zcl_erp_delivery=>items( zcl_erp_delivery=>create( iv_order = lv_order iv_partial = abap_true ) ).
+    READ TABLE lt_lips INTO ls_lips INDEX 1.
+    cl_abap_unit_assert=>assert_equals( act = ls_lips-lfimg exp = 10 ).
+    lt_vbap = zcl_erp_order=>items( lv_order ).
+    READ TABLE lt_vbap INTO ls_vbap INDEX 1.
+    cl_abap_unit_assert=>assert_equals( act = zcl_erp_delivery=>open_quantity( ls_vbap ) exp = 2 ).
+  ENDMETHOD.
+
+  METHOD no_part_of_an_empty_shelf.
+    DATA lv_order TYPE zvbak-vbeln.
+    DATA lx_erp   TYPE REF TO zcx_erp.
+
+    zcl_erp_delivery=>create( order( 10 ) ).
+    lv_order = order( 2 ).
+    TRY.
+        zcl_erp_delivery=>create( iv_order = lv_order iv_partial = abap_true ).
+        cl_abap_unit_assert=>fail( 'an empty delivery was planned' ).
+      CATCH zcx_erp INTO lx_erp.
+        cl_abap_unit_assert=>assert_equals( act = lx_erp->get_text( )
+                                            exp = 'AC-1000: 2 wanted, 0 available' ).
+    ENDTRY.
   ENDMETHOD.
 
   METHOD refuses_more_than_the_stock.
