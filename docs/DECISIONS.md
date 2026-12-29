@@ -113,3 +113,24 @@ Each entry gives the options, the choice, what it costs, and two sentences you c
 - **Choice:** nothing. An order is a promise, and the ledger records what has happened. The journal starts at goods issue.
 - **Trade-off:** beginners expect an entry here, so the screens have to say that its absence is right.
 - **To a client:** "Your sales figure does not grow when a customer says yes. It grows when you have delivered and billed, and the system makes that visible."
+
+## 17. A delivery and its goods issue are two steps
+
+- **Options:** one button that ships and posts, or a plan followed by the event.
+- **Choice:** two. A planned delivery sets units aside so that nobody else can promise them. Goods issue is when they leave, and only then do stock and ledger change.
+- **Trade-off:** one more click for the user.
+- **To a client:** "Planning a delivery reserves the goods, and shipping it books the cost. If the truck does not leave, your accounts do not have to be corrected."
+
+## 18. A step is saved whole or not at all, and the caller decides
+
+- **Options:** commit inside each class, or leave it to the caller.
+- **Choice:** the classes never commit. The OData handler commits a request that worked and rolls back one that failed. A test posts a goods issue into closed books: the stock has already moved when the journal refuses, and after the rollback it is back.
+- **Trade-off:** anybody who calls the classes from somewhere new has to do the same.
+- **To a client:** "There is no moment where the goods have left and the books do not know. Either both are true or neither is."
+
+## 19. No locks yet
+
+- **Options:** lock stock while a step runs, or rely on the runtime.
+- **Choice:** rely on it. open-steamgate handles one request at a time, so two people cannot take the last unit at once.
+- **Trade-off:** this is not enough on an SAP system, where requests run side by side. It would need lock objects or `SELECT ... FOR UPDATE` on stock, orders and deliveries before it could go there.
+- **To a client:** "This version is safe because it serves one request at a time. Before it serves a hundred users, locking is the first thing to add."

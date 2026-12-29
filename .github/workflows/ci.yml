@@ -32,10 +32,13 @@ jobs:
           package-manager-cache: false
       # The runtime, installed and bootstrapped. .osd-version holds its tag.
       - id: runtime
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
-          path: open-steamgate
-          key: osd-${{ runner.os }}-node24-${{ hashFiles('mini-erp/.osd-version') }}
+          # its bootstrap links node_modules to a transpiler built in ~/.cache/osd
+          path: |
+            open-steamgate
+            ~/.cache/osd
+          key: osd2-${{ runner.os }}-node24-${{ hashFiles('mini-erp/.osd-version') }}
       - name: Install the runtime
         if: steps.runtime.outputs.cache-hit != 'true'
         run: npm run setup
