@@ -29,6 +29,8 @@ CLASS zcl_erp_opening IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD start_over.
+    DELETE FROM zstep WHERE mandt = sy-mandt.
+    DELETE FROM zstepr WHERE mandt = sy-mandt.
     DELETE FROM zvbak WHERE mandt = sy-mandt.
     DELETE FROM zvbap WHERE mandt = sy-mandt.
     DELETE FROM zlikp WHERE mandt = sy-mandt.
@@ -53,6 +55,7 @@ CLASS zcl_erp_opening IMPLEMENTATION.
     DATA lv_total    TYPE zbseg-dmbtr.
     DATA lv_line     TYPE i.
 
+    zcl_erp_step=>begin( ).
     ls_movement-mblnr = zcl_erp_number=>next( zcl_erp_number=>c_range-matdoc ).
     ls_movement-bwart = zcl_erp_stock=>c_movement-opening.
     ls_movement-budat = zcl_erp_master=>today( ).
@@ -80,6 +83,9 @@ CLASS zcl_erp_opening IMPLEMENTATION.
     ls_item-saknr = zcl_erp_master=>account_for( 'EQUITY' ).
     ls_item-shkzg = zcl_erp_journal=>c_side-credit.
     APPEND ls_item TO lt_items.
-    zcl_erp_journal=>post( is_header = ls_header it_items = lt_items ).
+    zcl_erp_step=>finish( iv_type     = zcl_erp_step=>c_type-opening
+                          iv_document = zcl_erp_journal=>post( is_header = ls_header
+                                                               it_items  = lt_items )
+                          iv_text     = |Day one: stock worth { lv_total } from the owners| ).
   ENDMETHOD.
 ENDCLASS.

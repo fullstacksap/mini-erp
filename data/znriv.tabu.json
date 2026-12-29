@@ -33,5 +33,12 @@
   "FROMNUMBER": "5000001",
   "TONUMBER": "5999999",
   "TEXT": "Journal entries"
+ },
+ {
+  "MANDT": "123",
+  "OBJECT": "STEP",
+  "FROMNUMBER": "6000001",
+  "TONUMBER": "6999999",
+  "TEXT": "Business steps"
  }
 ]

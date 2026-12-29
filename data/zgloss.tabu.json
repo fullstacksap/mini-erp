@@ -1,0 +1,714 @@
+[
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAK",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Sales order, header",
+  "SAPNAME": "VBAK"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAK",
+  "FIELDNAME": "VBELN",
+  "KEYFLAG": "X",
+  "TEXT": "Sales order",
+  "SAPNAME": "VBELN"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAK",
+  "FIELDNAME": "AUDAT",
+  "KEYFLAG": "",
+  "TEXT": "Ordered on",
+  "SAPNAME": "AUDAT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAK",
+  "FIELDNAME": "KUNNR",
+  "KEYFLAG": "",
+  "TEXT": "Customer",
+  "SAPNAME": "KUNNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAK",
+  "FIELDNAME": "WAERS",
+  "KEYFLAG": "",
+  "TEXT": "Currency",
+  "SAPNAME": "WAERS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAK",
+  "FIELDNAME": "NETWR",
+  "KEYFLAG": "",
+  "TEXT": "Net value",
+  "SAPNAME": "NETWR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAK",
+  "FIELDNAME": "MWSBP",
+  "KEYFLAG": "",
+  "TEXT": "Tax",
+  "SAPNAME": "MWSBP"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Sales order, items",
+  "SAPNAME": "VBAP"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "VBELN",
+  "KEYFLAG": "X",
+  "TEXT": "Sales order",
+  "SAPNAME": "VBELN"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "POSNR",
+  "KEYFLAG": "X",
+  "TEXT": "Item",
+  "SAPNAME": "POSNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "MATNR",
+  "KEYFLAG": "",
+  "TEXT": "Material",
+  "SAPNAME": "MATNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "KWMENG",
+  "KEYFLAG": "",
+  "TEXT": "Quantity ordered",
+  "SAPNAME": "KWMENG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "MEINS",
+  "KEYFLAG": "",
+  "TEXT": "Unit",
+  "SAPNAME": "MEINS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "NETPR",
+  "KEYFLAG": "",
+  "TEXT": "Price of one unit",
+  "SAPNAME": "NETPR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "NETWR",
+  "KEYFLAG": "",
+  "TEXT": "Net value",
+  "SAPNAME": "NETWR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "KBETR",
+  "KEYFLAG": "",
+  "TEXT": "Tax rate in percent",
+  "SAPNAME": "KBETR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBAP",
+  "FIELDNAME": "MWSBP",
+  "KEYFLAG": "",
+  "TEXT": "Tax",
+  "SAPNAME": "MWSBP"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Delivery, header",
+  "SAPNAME": "LIKP"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "VBELN",
+  "KEYFLAG": "X",
+  "TEXT": "Delivery",
+  "SAPNAME": "VBELN"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "VGBEL",
+  "KEYFLAG": "",
+  "TEXT": "For sales order",
+  "SAPNAME": "VGBEL"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "KUNNR",
+  "KEYFLAG": "",
+  "TEXT": "Customer",
+  "SAPNAME": "KUNNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "LFDAT",
+  "KEYFLAG": "",
+  "TEXT": "Planned on",
+  "SAPNAME": "LFDAT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "WBSTK",
+  "KEYFLAG": "",
+  "TEXT": "Goods issue: A planned, C done",
+  "SAPNAME": "WBSTK"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "WADAT",
+  "KEYFLAG": "",
+  "TEXT": "Goods left on",
+  "SAPNAME": "WADAT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIKP",
+  "FIELDNAME": "MBLNR",
+  "KEYFLAG": "",
+  "TEXT": "Stock movement",
+  "SAPNAME": "MBLNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIPS",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Delivery, items",
+  "SAPNAME": "LIPS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIPS",
+  "FIELDNAME": "VBELN",
+  "KEYFLAG": "X",
+  "TEXT": "Delivery",
+  "SAPNAME": "VBELN"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIPS",
+  "FIELDNAME": "POSNR",
+  "KEYFLAG": "X",
+  "TEXT": "Item",
+  "SAPNAME": "POSNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIPS",
+  "FIELDNAME": "VGPOS",
+  "KEYFLAG": "",
+  "TEXT": "For order item",
+  "SAPNAME": "VGPOS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIPS",
+  "FIELDNAME": "MATNR",
+  "KEYFLAG": "",
+  "TEXT": "Material",
+  "SAPNAME": "MATNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZLIPS",
+  "FIELDNAME": "LFIMG",
+  "KEYFLAG": "",
+  "TEXT": "Quantity",
+  "SAPNAME": "LFIMG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Invoice, header",
+  "SAPNAME": "VBRK"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "VBELN",
+  "KEYFLAG": "X",
+  "TEXT": "Invoice",
+  "SAPNAME": "VBELN"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "VGBEL",
+  "KEYFLAG": "",
+  "TEXT": "For delivery",
+  "SAPNAME": "VGBEL"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "AUBEL",
+  "KEYFLAG": "",
+  "TEXT": "For sales order",
+  "SAPNAME": "AUBEL"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "FKDAT",
+  "KEYFLAG": "",
+  "TEXT": "Billed on",
+  "SAPNAME": "FKDAT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "KUNRG",
+  "KEYFLAG": "",
+  "TEXT": "Who pays",
+  "SAPNAME": "KUNRG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "WAERS",
+  "KEYFLAG": "",
+  "TEXT": "Currency",
+  "SAPNAME": "WAERS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "NETWR",
+  "KEYFLAG": "",
+  "TEXT": "Net value",
+  "SAPNAME": "NETWR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "MWSBK",
+  "KEYFLAG": "",
+  "TEXT": "Tax",
+  "SAPNAME": "MWSBK"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRK",
+  "FIELDNAME": "BELNR",
+  "KEYFLAG": "",
+  "TEXT": "Journal entry",
+  "SAPNAME": "BELNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Invoice, items",
+  "SAPNAME": "VBRP"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "VBELN",
+  "KEYFLAG": "X",
+  "TEXT": "Invoice",
+  "SAPNAME": "VBELN"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "POSNR",
+  "KEYFLAG": "X",
+  "TEXT": "Item",
+  "SAPNAME": "POSNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "VGPOS",
+  "KEYFLAG": "",
+  "TEXT": "For delivery item",
+  "SAPNAME": "VGPOS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "MATNR",
+  "KEYFLAG": "",
+  "TEXT": "Material",
+  "SAPNAME": "MATNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "FKIMG",
+  "KEYFLAG": "",
+  "TEXT": "Quantity billed",
+  "SAPNAME": "FKIMG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "NETWR",
+  "KEYFLAG": "",
+  "TEXT": "Net value",
+  "SAPNAME": "NETWR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZVBRP",
+  "FIELDNAME": "MWSBP",
+  "KEYFLAG": "",
+  "TEXT": "Tax",
+  "SAPNAME": "MWSBP"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Journal entry, header",
+  "SAPNAME": "BKPF"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "BELNR",
+  "KEYFLAG": "X",
+  "TEXT": "Journal entry",
+  "SAPNAME": "BELNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "BLART",
+  "KEYFLAG": "",
+  "TEXT": "Type of entry",
+  "SAPNAME": "BLART"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "BUDAT",
+  "KEYFLAG": "",
+  "TEXT": "Posted on",
+  "SAPNAME": "BUDAT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "WAERS",
+  "KEYFLAG": "",
+  "TEXT": "Currency",
+  "SAPNAME": "WAERS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "AWTYP",
+  "KEYFLAG": "",
+  "TEXT": "Caused by a",
+  "SAPNAME": "AWTYP"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "AWKEY",
+  "KEYFLAG": "",
+  "TEXT": "Number of the cause",
+  "SAPNAME": "AWKEY"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBKPF",
+  "FIELDNAME": "BKTXT",
+  "KEYFLAG": "",
+  "TEXT": "Text",
+  "SAPNAME": "BKTXT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Journal entry, items",
+  "SAPNAME": "BSEG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "BELNR",
+  "KEYFLAG": "X",
+  "TEXT": "Journal entry",
+  "SAPNAME": "BELNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "BUZEI",
+  "KEYFLAG": "X",
+  "TEXT": "Item",
+  "SAPNAME": "BUZEI"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "SAKNR",
+  "KEYFLAG": "",
+  "TEXT": "Account",
+  "SAPNAME": "SAKNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "SHKZG",
+  "KEYFLAG": "",
+  "TEXT": "Side: S debit, H credit",
+  "SAPNAME": "SHKZG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "DMBTR",
+  "KEYFLAG": "",
+  "TEXT": "Amount",
+  "SAPNAME": "DMBTR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "KUNNR",
+  "KEYFLAG": "",
+  "TEXT": "Customer",
+  "SAPNAME": "KUNNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "AUGBL",
+  "KEYFLAG": "",
+  "TEXT": "Settled by entry",
+  "SAPNAME": "AUGBL"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZBSEG",
+  "FIELDNAME": "AUGDT",
+  "KEYFLAG": "",
+  "TEXT": "Settled on",
+  "SAPNAME": "AUGDT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Stock movement",
+  "SAPNAME": "MSEG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "MBLNR",
+  "KEYFLAG": "X",
+  "TEXT": "Stock movement",
+  "SAPNAME": "MBLNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "ZEILE",
+  "KEYFLAG": "X",
+  "TEXT": "Line",
+  "SAPNAME": "ZEILE"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "BWART",
+  "KEYFLAG": "",
+  "TEXT": "Movement type",
+  "SAPNAME": "BWART"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "BUDAT",
+  "KEYFLAG": "",
+  "TEXT": "Posted on",
+  "SAPNAME": "BUDAT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "MATNR",
+  "KEYFLAG": "",
+  "TEXT": "Material",
+  "SAPNAME": "MATNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "LGORT",
+  "KEYFLAG": "",
+  "TEXT": "Storage location",
+  "SAPNAME": "LGORT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "SHKZG",
+  "KEYFLAG": "",
+  "TEXT": "Direction: S in, H out",
+  "SAPNAME": "SHKZG"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "MENGE",
+  "KEYFLAG": "",
+  "TEXT": "Quantity",
+  "SAPNAME": "MENGE"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "WAERS",
+  "KEYFLAG": "",
+  "TEXT": "Currency",
+  "SAPNAME": "WAERS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "DMBTR",
+  "KEYFLAG": "",
+  "TEXT": "Value",
+  "SAPNAME": "DMBTR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMSEG",
+  "FIELDNAME": "VGBEL",
+  "KEYFLAG": "",
+  "TEXT": "Caused by delivery",
+  "SAPNAME": "VGBEL"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMARD",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Stock, units on the shelf",
+  "SAPNAME": "MARD"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMARD",
+  "FIELDNAME": "MATNR",
+  "KEYFLAG": "X",
+  "TEXT": "Material",
+  "SAPNAME": "MATNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMARD",
+  "FIELDNAME": "LGORT",
+  "KEYFLAG": "X",
+  "TEXT": "Storage location",
+  "SAPNAME": "LGORT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMARD",
+  "FIELDNAME": "LABST",
+  "KEYFLAG": "",
+  "TEXT": "Units in stock",
+  "SAPNAME": "LABST"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMBEW",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Stock, value",
+  "SAPNAME": "MBEW"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMBEW",
+  "FIELDNAME": "MATNR",
+  "KEYFLAG": "X",
+  "TEXT": "Material",
+  "SAPNAME": "MATNR"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMBEW",
+  "FIELDNAME": "WAERS",
+  "KEYFLAG": "",
+  "TEXT": "Currency",
+  "SAPNAME": "WAERS"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZMBEW",
+  "FIELDNAME": "SALK3",
+  "KEYFLAG": "",
+  "TEXT": "Total value",
+  "SAPNAME": "SALK3"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZNRLV",
+  "FIELDNAME": "",
+  "KEYFLAG": "",
+  "TEXT": "Last number used",
+  "SAPNAME": "NRIV"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZNRLV",
+  "FIELDNAME": "OBJECT",
+  "KEYFLAG": "X",
+  "TEXT": "Number range",
+  "SAPNAME": "OBJECT"
+ },
+ {
+  "MANDT": "123",
+  "TABNAME": "ZNRLV",
+  "FIELDNAME": "NRLEVEL",
+  "KEYFLAG": "",
+  "TEXT": "Last number",
+  "SAPNAME": "NRLEVEL"
+ }
+]
